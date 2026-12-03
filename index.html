@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathPilot — Your career, one step at a time</title>
+  <meta name="description" content="A practical career companion that helps students explore directions, build a roadmap, and take one achievable next step each week." />
+  <meta name="theme-color" content="#f4f7fb" />
+  
+  <!-- Google Fonts: Manrope & Plus Jakarta Sans (clean, accessible UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            warmbg: '#F4F7FB',
+            warmcard: '#FFFFFF',
+            warmborder: '#E1E7F0',
+            ink: '#15243B',
+            muted: '#64748B',
+            ambercta: '#245FEA',
+            amberhover: '#194FCB',
+            terracotta: '#E66A50',
+            tealmatch: '#148875',
+            emeraldok: '#148875',
+            agentindigo: '#4D5EEA',
+          },
+          boxShadow: {
+            'soft': '0 12px 34px -18px rgba(24, 45, 85, 0.22), 0 3px 10px rgba(24, 45, 85, 0.035)',
+            'card-hover': '0 20px 46px -24px rgba(24, 45, 85, 0.26), 0 8px 18px rgba(24, 45, 85, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4F7FB;
+      color: #15243B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Manrope', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Smooth subtle transitions */
+    .transition-smooth {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F7FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6D3D1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A29E;
+    }
+
+    /* Pulse animation for AI reasoning updates */
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.25); }
+      50% { box-shadow: 0 0 0 8px rgba(79, 70, 229, 0); }
+    }
+    .agent-pulse {
+      animation: gentlePulse 2s ease-in-out 2;
+    }
+
+    /* Slide-in animation for views */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.32s ease-out forwards;
+    }
+
+    /* Hide scrollbar for horizontal step/tab strips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <style id="pathpilot-design-system">
+    :root {
+      --pp-ink: #15243b;
+      --pp-muted: #64748b;
+      --pp-blue: #245fea;
+      --pp-blue-dark: #1b4fc8;
+      --pp-teal: #148875;
+      --pp-line: #e1e7f0;
+      --pp-surface: #ffffff;
+      --pp-bg: #f4f7fb;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 7% 0%, rgba(219, 234, 254, .55), transparent 31rem),
+        var(--pp-bg);
+      color: var(--pp-ink);
+      font-family: 'Manrope', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    }
+    h1, h2, h3, .font-display { font-family: 'Manrope', 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+    button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(36, 95, 234, .3);
+      outline-offset: 2px;
+    }
+    ::selection { background: #dbeafe; color: #173c87; }
+    ::-webkit-scrollbar-thumb { background: #c7d2e2; }
+
+    header {
+      background: rgba(255, 255, 255, .91) !important;
+      border-color: rgba(219, 227, 239, .9) !important;
+      box-shadow: 0 8px 24px rgba(25, 48, 87, .045);
+    }
+    header .bg-gradient-to-br {
+      background: linear-gradient(140deg, #245fea, #19a88d) !important;
+      border-radius: 14px !important;
+    }
+    header #journeyStepper { gap: 8px; padding: 2px 0; }
+    #journeyStepper button {
+      border-radius: 14px !important;
+      border-color: #e1e7f0 !important;
+      background: #fff !important;
+      color: #53647d !important;
+      padding: 7px 11px !important;
+      box-shadow: 0 2px 6px rgba(19, 39, 73, .025);
+    }
+    #journeyStepper button:hover { border-color: #b9cdfb !important; color: #194fc8 !important; transform: translateY(-1px); }
+    #journeyStepper button span:first-child { width: 22px !important; height: 22px !important; }
+    #journeyStepper button[class*="bg-amber-50"] {
+      background: #eff5ff !important;
+      border-color: #c9d9fb !important;
+      color: #194fc8 !important;
+    }
+    #journeyStepper button[class*="bg-teal-50"] {
+      background: #edf8f4 !important;
+      border-color: #c4e9dc !important;
+      color: #176956 !important;
+    }
+    #workspaceNavDesktop, #workspaceNavMobile { display: none !important; }
+    #presetMenu { border-color: #e1e7f0; box-shadow: 0 22px 50px rgba(19, 39, 73, .16); }
+
+    #appMain { max-width: 1380px !important; padding-top: 34px !important; padding-bottom: 56px !important; }
+    #appMain .animate-view { gap: 28px; }
+    #appMain .pp-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 58px);
+      min-height: 355px;
+      padding: clamp(28px, 4.4vw, 58px) !important;
+      border: 1px solid #dce6f4 !important;
+      border-radius: 30px !important;
+      background: linear-gradient(118deg, #f8fbff 0%, #edf4ff 57%, #f5fbfa 100%) !important;
+      box-shadow: 0 22px 56px -40px rgba(31, 79, 153, .28) !important;
+    }
+    #appMain .pp-hero-copy { max-width: none !important; }
+    #appMain .pp-hero-copy > .inline-flex {
+      background: #e8f0ff !important;
+      border-color: #d0dfff !important;
+      color: #214da7 !important;
+      letter-spacing: .01em;
+    }
+    #appMain .pp-hero h1 {
+      max-width: 740px;
+      margin-top: 2px;
+      color: #15243b !important;
+      font-size: clamp(2.45rem, 4.5vw, 4rem) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -.055em;
+    }
+    #appMain .pp-hero-copy > p { max-width: 690px; color: #53647d !important; line-height: 1.75; }
+    #appMain .pp-hero-glance {
+      position: relative;
+      z-index: 1;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.88);
+      border-radius: 24px;
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 20px 50px rgba(31, 62, 108, .085);
+      backdrop-filter: blur(12px);
+    }
+    .pp-glance-head { display: flex; align-items: center; gap: 13px; margin-bottom: 21px; }
+    .pp-glance-icon {
+      display: grid; width: 46px; height: 46px; flex: 0 0 46px; place-items: center;
+      border-radius: 15px; color: #fff; font-size: 21px;
+      background: linear-gradient(145deg, #245fea, #5682f2);
+      box-shadow: 0 8px 18px rgba(36,95,234,.22);
+    }
+    .pp-glance-kicker, .pp-glance-label { color: #75849a; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+    .pp-glance-title { margin-top: 3px; color: #15243b; font-size: 16px; font-weight: 800; letter-spacing: -.025em; line-height: 1.35; }
+    .pp-glance-path { display: grid; grid-template-columns: 12px minmax(0,1fr); gap: 11px; padding: 15px 0; border-top: 1px solid #e8edf4; }
+    .pp-glance-dot { width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; background: #3e6fe8; box-shadow: 0 0 0 4px #edf3ff; }
+    .pp-glance-dot-teal { background: #148875; box-shadow: 0 0 0 4px #e9f7f3; }
+    .pp-glance-path strong { display: block; margin-top: 4px; color: #233653; font-size: 13px; font-weight: 700; line-height: 1.45; }
+    .pp-glance-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; padding-top: 16px; border-top: 1px solid #e8edf4; color: #718097; font-size: 11px; font-weight: 700; }
+    .pp-glance-footer button { padding: 0; border: 0; background: transparent; color: #245fea; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .pp-glance-footer button:hover { color: #194fc8; }
+    #appMain .pp-hero > .absolute { border-color: rgba(36,95,234,.06) !important; }
+
+    #appMain h2 { letter-spacing: -.035em; }
+    #appMain .bg-white.rounded-3xl {
+      border-color: #e1e7f0 !important;
+      border-radius: 24px !important;
+      box-shadow: 0 12px 32px -22px rgba(24, 45, 85, .22), 0 3px 10px rgba(24, 45, 85, .035) !important;
+    }
+    #appMain article.bg-white.rounded-3xl { border-radius: 22px !important; }
+    #appMain .bg-white.rounded-3xl:hover { box-shadow: 0 20px 42px -25px rgba(24, 45, 85, .26), 0 8px 18px rgba(24, 45, 85, .055) !important; }
+    #appMain button { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
+    #appMain button:not(:disabled):hover { transform: translateY(-1px); }
+    #appMain button[class*="bg-amber-600"], #appMain button[class*="bg-indigo-600"] {
+      background-color: var(--pp-blue) !important;
+      border-color: var(--pp-blue) !important;
+      box-shadow: 0 8px 16px rgba(36, 95, 234, .16);
+    }
+    #appMain button[class*="bg-amber-600"]:hover, #appMain button[class*="bg-indigo-600"]:hover {
+      background-color: var(--pp-blue-dark) !important;
+      border-color: var(--pp-blue-dark) !important;
+      box-shadow: 0 10px 20px rgba(36, 95, 234, .22);
+    }
+    #appMain [class*="bg-amber-50"] { background-color: #eff5ff !important; }
+    #appMain [class*="border-amber-"] { border-color: #cbdaf8 !important; }
+    #appMain [class*="text-amber-"] { color: #2455bd !important; }
+    #appMain [class*="bg-indigo-50"] { background-color: #eff2ff !important; }
+    #appMain [class*="bg-teal-50"] { background-color: #ebf8f4 !important; }
+    #appMain [class*="text-teal-950"] { color: #175d54 !important; }
+    footer { border-color: #e1e7f0 !important; background: rgba(255,255,255,.72) !important; }
+
+    @media (max-width: 900px) {
+      #appMain .pp-hero { grid-template-columns: minmax(0,1fr); min-height: unset; }
+      #appMain .pp-hero-glance { max-width: 620px; }
+    }
+    @media (max-width: 640px) {
+      #appMain { padding-top: 22px !important; padding-bottom: 36px !important; }
+      #appMain .animate-view { gap: 20px; }
+      #appMain .pp-hero { gap: 24px; padding: 25px 21px !important; border-radius: 24px !important; }
+      #appMain .pp-hero h1 { font-size: clamp(2.2rem, 10vw, 3rem) !important; }
+      #appMain .pp-hero-copy > p { font-size: 15px; }
+      #appMain .pp-hero-glance { padding: 19px; border-radius: 20px; }
+      .pp-glance-footer { align-items: flex-start; flex-direction: column; }
+      header .max-w-7xl { padding-left: 14px !important; padding-right: 14px !important; }
+      #journeyStepper { overflow-x: auto; padding-bottom: 4px; }
+      #journeyStepper button { font-size: 11px !important; padding: 6px 9px !important; }
+      #journeyStepper > span { margin: 0 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP HEADER & 5-STEP PROTOTYPE JOURNEY TRACKER                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-warmbg/95 backdrop-blur-md border-b border-warmborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Bar: Logo, Demo Student Selector, AI Guardrails & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-warmborder/70">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <button onclick="switchView('overview')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-orange-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-smooth">
+              <!-- Compass / Path SVG -->
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" fill-opacity="0.25"></polygon>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-xl tracking-tight text-ink">PathPilot</span>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+                  Student Career OS
+                </span>
+              </div>
+              <p class="text-xs text-muted">A practical next step, made personal</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Prototype Controls: Sample Student Presets, Transparency Modal, Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Sample Student Dropdown -->
+          <div class="relative inline-block text-left" id="presetDropdownWrapper">
+            <button id="presetMenuBtn" onclick="togglePresetMenu()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-warmborder text-ink hover:border-amber-400 hover:bg-amber-50/40 shadow-xs transition-smooth">
+              <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span id="currentStudentBadge">Load Sample Class 10 Student</span>
+              <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div id="presetMenu" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-xl border border-warmborder p-2 z-50">
+              <div class="px-3 py-2 border-b border-warmborder/70">
+                <p class="text-xs font-bold uppercase tracking-wider text-muted">Quick Demo Student Profiles</p>
+                <p class="text-[11px] text-muted mt-0.5">Test how PathPilot adapts paths, budgets, and weekly plans.</p>
+              </div>
+              <div class="py-1 space-y-1">
+                <button onclick="loadPreset('aarav')" class="w-full text-left p-2.5 rounded-xl hover:bg-amber-50/80 transition-smooth flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">AA</span>
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Aarav — Loves nature & data</p>
+                    <p class="text-xs text-muted">Tier-2 Town • Zero-Cost / Free Resources • Bio/Chem & Maths</p>
+                  </div>
+                </button>
+                <button onclick="loadPreset('diya')" class="w-full text-left p-2.5 rounded-xl hover:bg-amber-50/80 transition-smooth flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">DI</span>
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Diya — Creative storyteller & coder</p>
+                    <p class="text-xs text-muted">Metro City • Low-Cost / Scholarship • Computer Apps & Fine Arts</p>
+                  </div>
+                </button>
+                <button onclick="loadPreset('rohan')" class="w-full text-left p-2.5 rounded-xl hover:bg-amber-50/80 transition-smooth flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-orange-100 text-orange-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">RO</span>
+                  <div>
+                    <p class="text-sm font-semibold text-ink">Rohan — Curious about money & policy</p>
+                    <p class="text-xs text-muted">Online / Remote-First • Zero-Cost • Social Science & English</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Guardrails & Architecture Button -->
+          <button onclick="openGuardrailsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50/80 text-indigo-700 border border-indigo-200/80 hover:bg-indigo-100 transition-smooth" title="How PathPilot recommendations work">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span class="hidden md:inline">How guidance works</span>
+          </button>
+
+          <!-- Reset Button -->
+          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-muted border border-warmborder hover:text-red-600 hover:border-red-200 hover:bg-red-50/40 transition-smooth" title="Start fresh">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Step Prototype Journey Tracker -->
+      <div class="py-2.5 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-max" id="journeyStepper" role="group" aria-label="Career journey steps">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Workspace View Switcher Pill -->
+        <div id="workspaceNavDesktop" class="hidden lg:flex items-center gap-1 bg-stone-200/60 p-1 rounded-xl shrink-0">
+          <button onclick="switchView('overview')" id="nav-overview" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            Companion Overview
+          </button>
+          <button onclick="switchView('assessment')" id="nav-assessment" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            1. Discover
+          </button>
+          <button onclick="switchView('paths')" id="nav-paths" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            2. 3 Paths
+          </button>
+          <button onclick="switchView('roadmap')" id="nav-roadmap" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            3. Roadmap
+          </button>
+          <button onclick="switchView('opportunities')" id="nav-opportunities" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            4. Opportunities
+          </button>
+          <button onclick="switchView('weekly')" id="nav-weekly" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-smooth">
+            5. Weekly Agent
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Workspace Pill Switcher -->
+      <div id="workspaceNavMobile" class="lg:hidden pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="switchView('overview')" id="mob-overview" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          Overview
+        </button>
+        <button onclick="switchView('assessment')" id="mob-assessment" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          1. Discover
+        </button>
+        <button onclick="switchView('paths')" id="mob-paths" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          2. Compare 3 Paths
+        </button>
+        <button onclick="switchView('roadmap')" id="mob-roadmap" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          3. Roadmap
+        </button>
+        <button onclick="switchView('opportunities')" id="mob-opportunities" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          4. Opportunities
+        </button>
+        <button onclick="switchView('weekly')" id="mob-weekly" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-smooth">
+          5. Weekly AI Plan
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION BANNER (Replaces any browser alert)                -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE CONTAINER                                              -->
+  <!-- ===================================================================== -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Content rendered dynamically via JavaScript -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-warmborder bg-white/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-semibold text-ink text-sm">PathPilot</span>
+        <span>•</span>
+        <span>Explore directions, not fixed labels. Built for the first big career questions.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-teal-700 font-medium">
+          <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+          Starter listings • Check current details at source
+        </span>
+        <button onclick="openGuardrailsModal()" class="underline hover:text-ink">How guidance works</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: AI TRANSPARENCY & GUARDRAILS                                   -->
+  <!-- ===================================================================== -->
+  <div id="guardrailsModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-warmborder max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-warmborder">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-xl font-bold text-ink">How PathPilot builds your next steps</h3>
+            <p class="text-xs text-muted">Clear reasons, source links, and 100% student control</p>
+          </div>
+        </div>
+        <button onclick="closeGuardrailsModal()" class="p-2 rounded-xl text-muted hover:bg-stone-100 hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-5 space-y-4 text-sm text-ink leading-relaxed">
+        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80">
+          <h4 class="font-bold text-amber-900 flex items-center gap-2">
+            <span>1. Exploration Over Diagnosis</span>
+          </h4>
+          <p class="text-amber-900/90 mt-1 text-xs sm:text-sm">
+            At Class 10, no quiz can—or should—lock you into a single lifelong career. PathPilot always proposes <strong>three distinct directions</strong> with honest trade-offs and adjacent alternatives so you can test ideas through small projects before deciding.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200/80">
+          <h4 class="font-bold text-teal-900 flex items-center gap-2">
+            <span>2. Opportunity links are starting points</span>
+          </h4>
+          <p class="text-teal-900/90 mt-1 text-xs sm:text-sm">
+            This demo includes a small starter directory with source links. It is not live search or a real-time deadline feed. Open the official page and confirm current eligibility, fees, and dates before applying.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200/80">
+          <h4 class="font-bold text-indigo-900 flex items-center gap-2">
+            <span>3. Adaptive Personal Agent Loop</span>
+          </h4>
+          <p class="text-indigo-900/90 mt-1 text-xs sm:text-sm">
+            The demo ranks paths with transparent match rules and builds weekly tasks from your chosen direction, milestones, and saved opportunities. Your profile stays in this browser; no generative AI service or external account is connected.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-warmborder flex justify-end">
+        <button onclick="closeGuardrailsModal()" class="px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-slate-800 transition-smooth">
+          Got it, back to exploring
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CONFIRM RESET (Custom Dialog, No window.confirm)               -->
+  <!-- ===================================================================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-warmborder max-w-md w-full p-6 shadow-2xl">
+      <h3 class="font-display text-xl font-bold text-ink">Reset your PathPilot workspace?</h3>
+      <p class="text-sm text-muted mt-2 leading-relaxed">
+        This will clear your current assessment choices, roadmap progress, custom milestones, and weekly action plan so you can start fresh from Step 1.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl border border-warmborder text-sm font-semibold text-ink hover:bg-stone-50 transition-smooth">
+          Keep my progress
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition-smooth">
+          Yes, start fresh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ADD / EDIT CUSTOM MILESTONE                                    -->
+  <!-- ===================================================================== -->
+  <div id="milestoneModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-warmborder max-w-lg w-full p-6 shadow-2xl">
+      <h3 id="milestoneModalTitle" class="font-display text-xl font-bold text-ink">Add Personal Milestone</h3>
+      <p class="text-xs text-muted mt-1">Customize your roadmap with a goal, teacher conversation, or mini-project.</p>
+      
+      <form id="milestoneForm" onsubmit="saveMilestoneModal(event)" class="mt-4 space-y-4">
+        <input type="hidden" id="editMilestoneStageIdx" />
+        <input type="hidden" id="editMilestoneId" />
+        
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Roadmap Stage</label>
+          <select id="milestoneStageSelect" class="w-full rounded-xl border border-warmborder px-3.5 py-2.5 text-sm bg-warmbg focus:outline-none focus:border-amber-500">
+            <option value="0">Stage 1: Stream & Subject Foundation</option>
+            <option value="1">Stage 2: Core Foundational Skills</option>
+            <option value="2">Stage 3: Hands-On Starter Project</option>
+            <option value="3">Stage 4: Real-World Exploration & Competitions</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Milestone Title</label>
+          <input type="text" id="milestoneTitleInput" required placeholder="e.g., Talk to Class 11 Biology & Maths seniors about workload" class="w-full rounded-xl border border-warmborder px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">Actionable Details / Resource Note</label>
+          <textarea id="milestoneDescInput" rows="3" placeholder="What does 'done' look like for this step?" class="w-full rounded-xl border border-warmborder px-3.5 py-2.5 text-sm focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeMilestoneModal()" class="px-4 py-2.5 rounded-xl border border-warmborder text-sm font-semibold text-ink hover:bg-stone-50">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700">
+            Save Milestone
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CURATED SEED KNOWLEDGE BASE                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CURATED SEED DATA (Assessment Options, Career Paths, Opportunities)
+    // =========================================================================
+
+    const ASSESSMENT_QUESTIONS = [
+      {
+        id: 'interests',
+        stepNumber: 1,
+        title: 'What topics genuinely spark your curiosity?',
+        subtitle: 'Pick 2 to 4 areas you enjoy watching videos about, reading, or tinkering with outside exams.',
+        type: 'multi',
+        min: 1,
+        max: 4,
+        options: [
+          { id: 'climate', label: 'Climate, Nature & Sustainability', icon: '🌱' },
+          { id: 'tech_apps', label: 'Building Apps, Websites & Software', icon: '💻' },
+          { id: 'design_art', label: 'Visual Design, Art & Storytelling', icon: '🎨' },
+          { id: 'money_markets', label: 'How Money, Businesses & Markets Work', icon: '📈' },
+          { id: 'health_bio', label: 'Human Health, Medicine & Biology', icon: '🧬' },
+          { id: 'society_debate', label: 'Debating, Law & Social Issues', icon: '⚖️' },
+          { id: 'robotics_hardware', label: 'Hands-on Gadgets, Electronics & Robotics', icon: '🤖' }
+        ]
+      },
+      {
+        id: 'subjects',
+        stepNumber: 2,
+        title: 'Which Class 10 subjects feel most engaging to you?',
+        subtitle: 'Not necessarily where you score 99%, just the classes where time passes fastest.',
+        type: 'multi',
+        min: 1,
+        max: 3,
+        options: [
+          { id: 'bio_chem', label: 'Science — Biology & Chemistry', icon: '🧪' },
+          { id: 'phy_math', label: 'Science — Physics & Mathematics', icon: '📐' },
+          { id: 'sst_econ', label: 'Social Science — Economics & Civics', icon: '🌍' },
+          { id: 'comp_app', label: 'Computer Applications / IT / AI', icon: '⌨️' },
+          { id: 'english_lit', label: 'English & Languages', icon: '📚' },
+          { id: 'fine_arts', label: 'Fine Arts / Design / Media', icon: '✏️' }
+        ]
+      },
+      {
+        id: 'strengths',
+        stepNumber: 3,
+        title: 'How do you naturally help friends or solve problems?',
+        subtitle: 'Select up to 3 strengths that feel like your natural style.',
+        type: 'multi',
+        min: 1,
+        max: 3,
+        options: [
+          { id: 'logic_puzzles', label: 'Breaking down complex puzzles & logic', icon: '🧩' },
+          { id: 'explaining', label: 'Explaining tricky ideas simply to friends', icon: '🗣️' },
+          { id: 'organizing', label: 'Organizing school events, teams & plans', icon: '📋' },
+          { id: 'prototyping', label: 'Sketching, designing & building prototypes', icon: '🛠️' },
+          { id: 'observing', label: 'Noticing patterns in nature or everyday data', icon: '🔍' },
+          { id: 'writing_research', label: 'Writing essays, stories & researching facts', icon: '📝' }
+        ]
+      },
+      {
+        id: 'values',
+        stepNumber: 4,
+        title: 'What matters most to you in your future work?',
+        subtitle: 'Pick 1 or 2 core priorities right now (these can evolve as you grow!).',
+        type: 'multi',
+        min: 1,
+        max: 2,
+        options: [
+          { id: 'real_world_impact', label: 'Solving urgent real-world problems', icon: '🌏' },
+          { id: 'creative_freedom', label: 'Creative freedom & self-expression', icon: '✨' },
+          { id: 'stability', label: 'Clear career pathways & financial stability', icon: '🛡️' },
+          { id: 'hands_on', label: 'Working outdoors or building physical things', icon: '🧭' },
+          { id: 'helping_people', label: 'Helping people directly & improving lives', icon: '🤝' }
+        ]
+      },
+      {
+        id: 'constraints',
+        stepNumber: 5,
+        title: 'Let’s ground this in your real-world context',
+        subtitle: 'PathPilot filters roadmaps and opportunities so every next step is genuinely doable for you.',
+        type: 'constraints',
+        locationOptions: [
+          { id: 'metro', label: 'Metro City', desc: 'Access to local labs, museums, and city workshops' },
+          { id: 'tier2', label: 'Tier-2 / Tier-3 Town', desc: 'Mix of school resources, local fieldwork & online communities' },
+          { id: 'remote', label: 'Online / Remote-First', desc: 'Prefer digital tools, home projects & national online programs' }
+        ],
+        budgetOptions: [
+          { id: 'free', label: 'Zero-Cost / Free Resources Only', desc: '100% free courses, open-source tools & zero-fee competitions' },
+          { id: 'low_cost', label: 'Low-Cost / Scholarship-Supported', desc: 'Free primary path + occasional small kit or fee-waiver programs' },
+          { id: 'flexible', label: 'Flexible Budget', desc: 'Open to paid workshops, kits, or structured summer programs' }
+        ]
+      }
+    ];
+
+    // 6 Rich, Multi-Disciplinary Directions tailored for Class 10 Students
+    const CAREER_PATHS = [
+      {
+        id: 'env_climate',
+        title: 'Environmental Science & Climate Tech',
+        tagline: 'Combine ecology, field observation, and data analysis to protect ecosystems and build sustainable cities.',
+        badgeColor: 'teal',
+        streamOptions: [
+          {
+            name: 'Science (PCB + Mathematics / Applied Maths)',
+            detail: 'Keeps both Environmental Engineering and Ecology/Earth Sciences open.'
+          },
+          {
+            name: 'Science (PCM + Biology / Computer Science)',
+            detail: 'Ideal if you lean toward climate data modeling, GIS mapping, or clean energy.'
+          }
+        ],
+        tags: {
+          interests: ['climate', 'health_bio', 'robotics_hardware'],
+          subjects: ['bio_chem', 'phy_math', 'sst_econ'],
+          strengths: ['observing', 'logic_puzzles', 'writing_research'],
+          values: ['real_world_impact', 'hands_on']
+        },
+        tradeOffs: {
+          pros: [
+            'High real-world purpose: work directly on water, air quality, biodiversity, or clean energy.',
+            'Blends outdoor field research with modern data tools (satellite maps, sensors).'
+          ],
+          challenges: [
+            'Requires patience with both chemistry/biology fundamentals and statistics.',
+            'Specialized undergraduate programs are growing, so starting broad in Class 11–12 is smart.'
+          ]
+        },
+        alternatives: [
+          'Urban Sustainability & Architecture',
+          'Agricultural Biotech & Food Systems',
+          'Renewable Energy Engineering'
+        ],
+        starterProject: {
+          title: 'Neighborhood Air-Quality & Microclimate Observation Log',
+          summary: 'Measure temperature, shade cover, traffic density, and visible dust/lichen indicators across 3 spots near your home or school over 2 weeks.',
+          budgetNote: 'Zero-cost using free weather/AQI portals, a notebook, and spreadsheet charts.',
+          materials: ['Smartphone or school computer (free AQI web data)', 'Notebook & pen for field observations', 'Google Sheets / LibreOffice Calc for trend charts'],
+          subtasks: [
+            'Select 3 contrasting locations (e.g., busy road junction, park/trees, residential lane).',
+            'Record temperature, time of day, and public AQI readings 4 times over 10 days.',
+            'Plot a simple comparison chart and write a 1-page summary of tree-cover impact.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'env_m1',
+                title: 'Compare PCB + Maths vs. PCM + Geography/CS for Class 11',
+                desc: 'Review Class 11 NCERT Biology (Ecology units) and Chemistry chapters to see which mix fits your comfort with Maths.',
+                source: 'NCERT Class 11 Curriculum Guide • check details on source',
+                completed: false
+              },
+              {
+                id: 'env_m2',
+                title: 'Have a 15-minute clarity chat with your Science teacher',
+                desc: 'Ask about school lab equipment or eco-club support for a small Class 10 environmental observation project.',
+                source: 'PathPilot Mentor Guide',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'env_m3',
+                title: 'Complete NASA Climate Kids & Earth Observatory Beginner Modules',
+                desc: 'Learn how scientists track carbon cycles, urban heat islands, and local biodiversity using open satellite data.',
+                source: 'NASA Climate Kids / Earth Observatory • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'env_m4',
+                title: 'Learn Spreadsheet Data Cleaning & Charting',
+                desc: 'Practice turning raw daily temperature and rainfall numbers into clear line and bar charts.',
+                source: 'Khan Academy / Google Applied Digital Skills • Free • check details on source',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'env_m5',
+                title: 'Launch Project: Neighborhood Air-Quality & Microclimate Log',
+                desc: 'Collect 10 days of comparative microclimate observations across 3 local spots and chart the findings.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'env_m6',
+                title: 'Prepare a 5-slide visual poster for National Children’s Science Congress / IRIS',
+                desc: 'Turn your microclimate log into a structured problem-hypothesis-data presentation.',
+                source: 'NCSTC / IRIS Fair Guidelines • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'product_ux',
+        title: 'Human-Centered Product Design & UX',
+        tagline: 'Bridge psychology, visual storytelling, and technology to make everyday apps and tools intuitive and joyful.',
+        badgeColor: 'indigo',
+        streamOptions: [
+          {
+            name: 'Any Stream (Humanities / Commerce / Science) + Fine Arts / CS',
+            detail: 'Top design schools (NID, IIT UCEED) accept students from ALL Class 12 streams!'
+          },
+          {
+            name: 'Science (PCM) + Computer Science / Fine Arts',
+            detail: 'Keeps both B.Des (UCEED) and B.Tech Human-Computer Interaction open.'
+          }
+        ],
+        tags: {
+          interests: ['design_art', 'tech_apps', 'society_debate'],
+          subjects: ['fine_arts', 'comp_app', 'english_lit'],
+          strengths: ['prototyping', 'explaining', 'observing'],
+          values: ['creative_freedom', 'helping_people']
+        },
+        tradeOffs: {
+          pros: [
+            'Stream-flexible in Class 11–12: you do not need to drop creativity for technology.',
+            'Evaluated largely on your portfolio and problem-solving rather than rote memorization.'
+          ],
+          challenges: [
+            'Requires building a strong visual & problem-solving portfolio early.',
+            'Needs empathy to accept user feedback and redesign your work multiple times.'
+          ]
+        },
+        alternatives: [
+          'Interaction Design & Creative Coding',
+          'Brand Storytelling & Digital Media',
+          'Educational Technology Product Manager'
+        ],
+        starterProject: {
+          title: 'Redesign a Confusing Everyday School or Transit Experience',
+          summary: 'Interview 4 classmates or family members about a frustrating app or school process (like timetable notices or bus tracking) and sketch a cleaner 4-screen solution.',
+          budgetNote: 'Zero-cost using paper sketching and Figma Free Starter Plan.',
+          materials: ['Blank A4 paper & dark sketch pen', 'Figma (Free Education/Starter browser account)', '3–4 classmates or family members for 5-min feedback'],
+          subtasks: [
+            'Pick one daily friction point (e.g., messy school homework PDFs or local bus timings).',
+            'Interview 3 classmates to find out what confuses them most.',
+            'Draw 4 paper wireframes and build a clickable prototype in Figma free tier.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'ux_m1',
+                title: 'Explore how UCEED & NID admissions work across streams',
+                desc: 'Verify that Commerce, Humanities, and Science students are all eligible for top design degrees, and pick subjects you enjoy.',
+                source: 'IIT Bombay UCEED / NID Admissions Brochure • check details on source',
+                completed: false
+              },
+              {
+                id: 'ux_m2',
+                title: 'Start a daily 10-minute observation sketchbook',
+                desc: 'Sketch everyday objects (water bottles, switches, app screens) and note one thing that works well or poorly.',
+                source: 'PathPilot Design Habit',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'ux_m3',
+                title: 'Complete Figma for Beginners 4-Part Interactive Tutorial',
+                desc: 'Learn frames, typography hierarchy, buttons, and basic interactive prototyping using Figma’s free browser tool.',
+                source: 'Figma Official Learn Hub • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'ux_m4',
+                title: 'Read 3 Case Studies on Inclusive & Accessible Design',
+                desc: 'Understand how font size, color contrast, and clear icons help first-time smartphone users.',
+                source: 'Google Material Design Accessibility Guide • Free • check details on source',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'ux_m5',
+                title: 'Launch Project: Redesign an Everyday School or Transit Flow',
+                desc: 'Interview 3 peers, sketch paper wireframes, and test a 4-screen Figma prototype with them.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'ux_m6',
+                title: 'Document your case study & apply for Young Designers Workshops',
+                desc: 'Write a clean 1-page story showing Problem → User Quotes → Before & After Screens.',
+                source: 'NID / School Design Challenge Index • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'fin_econ',
+        title: 'Financial Economics & Social Entrepreneurship',
+        tagline: 'Understand how money, incentives, and public policies shape communities—and design sustainable ventures.',
+        badgeColor: 'amber',
+        streamOptions: [
+          {
+            name: 'Commerce with Mathematics / Applied Mathematics',
+            detail: 'The gold-standard combination for Economics Honours, Finance, and Data-driven Business.'
+          },
+          {
+            name: 'Humanities with Economics + Mathematics',
+            detail: 'Great if you love public policy, behavioral economics, and writing alongside numbers.'
+          }
+        ],
+        tags: {
+          interests: ['money_markets', 'society_debate', 'climate'],
+          subjects: ['sst_econ', 'english_lit', 'phy_math'],
+          strengths: ['organizing', 'explaining', 'writing_research'],
+          values: ['stability', 'real_world_impact', 'helping_people']
+        },
+        tradeOffs: {
+          pros: [
+            'Builds practical financial literacy and decision-making skills useful in every career.',
+            'Strong career clarity across economics, policy research, consulting, and startups.'
+          ],
+          challenges: [
+            'Keeping Mathematics in Class 11–12 is strongly recommended for top Economics degrees.',
+            'Requires comfort with reading news critically and working with spreadsheets.'
+          ]
+        },
+        alternatives: [
+          'Public Policy & Development Economics',
+          'FinTech Product Strategy',
+          'Chartered Accountancy & Corporate Finance'
+        ],
+        starterProject: {
+          title: 'Household & Canteen Mini-Inflation & Savings Tracker',
+          summary: 'Track prices of 10 everyday household or school canteen items over 4 weeks, calculate percentage shifts, and design a student micro-budget guide.',
+          budgetNote: 'Zero-cost using Google Sheets and local market/canteen price checks.',
+          materials: ['Google Sheets or Excel', 'Price log of 10 everyday items', '1-page infographic or slide deck for classmates'],
+          subtasks: [
+            'List 10 everyday items (stationery, snacks, groceries, transit fares).',
+            'Compare current prices with last year’s prices via family receipts or local shopkeepers.',
+            'Build a visual "Smart Student Budget" infographic explaining inflation simply.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'fin_m1',
+                title: 'Compare Commerce + Applied Maths vs. Humanities + Economics',
+                desc: 'Check Class 11 Microeconomics and Statistics syllabi to see how mathematical tools are used.',
+                source: 'CBSE / ISC Senior Secondary Syllabus • check details on source',
+                completed: false
+              },
+              {
+                id: 'fin_m2',
+                title: 'Discuss keeping Maths in Class 11 with parents & school counselor',
+                desc: 'Understand why Applied Mathematics unlocks top BA/BSc Economics programs later.',
+                source: 'PathPilot Stream Clarity Note',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'fin_m3',
+                title: 'Complete RBI Financial Literacy & Khan Academy Personal Finance Basics',
+                desc: 'Master compounding, inflation, budgeting, and how banking systems serve households.',
+                source: 'RBI Financial Education Portal / Khan Academy • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'fin_m4',
+                title: 'Summarize 2 real economic news stories in plain language',
+                desc: 'Practice explaining why fuel prices, monsoons, or digital UPI payments affect local shops.',
+                source: 'PathPilot Communication Drill',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'fin_m5',
+                title: 'Launch Project: Household & Canteen Mini-Inflation Tracker',
+                desc: 'Analyze 10 everyday prices and create a clear visual budget guide for teens.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'fin_m6',
+                title: 'Submit a team pitch to Youth Entrepreneurship or Economics Olympiads',
+                desc: 'Use your mini-research to propose a low-cost school thrift or financial literacy club.',
+                source: 'National Economics / Youth Venture Seed List • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'comp_bio',
+        title: 'Computational Biology & Health Innovation',
+        tagline: 'Use biology, data patterns, and computing to understand diseases, nutrition, and accessible healthcare.',
+        badgeColor: 'emerald',
+        streamOptions: [
+          {
+            name: 'Science (PCMB — Physics, Chemistry, Maths, Biology)',
+            detail: 'Keeps both Medicine/Biotech and Bioinformatics/Data Science completely open.'
+          },
+          {
+            name: 'Science (PCB + Computer Science / Informatics Practices)',
+            detail: 'Focused route for students who love Biology + Coding without heavy engineering mechanics.'
+          }
+        ],
+        tags: {
+          interests: ['health_bio', 'tech_apps', 'climate'],
+          subjects: ['bio_chem', 'comp_app', 'phy_math'],
+          strengths: ['observing', 'logic_puzzles', 'writing_research'],
+          values: ['helping_people', 'real_world_impact', 'stability']
+        },
+        tradeOffs: {
+          pros: [
+            'One of the fastest-growing scientific frontiers—combines wet-lab biology with AI and genetics.',
+            'Lets you contribute to healthcare even if you decide not to pursue MBBS.'
+          ],
+          challenges: [
+            'PCMB in Class 11–12 carries a heavier study load and requires steady weekly time management.',
+            'Requires building comfort in both life-science concepts and basic data logic.'
+          ]
+        },
+        alternatives: [
+          'Clinical Medicine & Public Health',
+          'Biomedical Device Design',
+          'Genomics & Agricultural Science'
+        ],
+        starterProject: {
+          title: 'School Sleep, Hydration & Focus Pattern Study (Anonymized)',
+          summary: 'Design an ethical, anonymous 7-day habit survey for 15 classmates to explore links between sleep hours, screen time, and afternoon alertness.',
+          budgetNote: 'Zero-cost using Google Forms and spreadsheet summary charts.',
+          materials: ['Google Forms (anonymous mode)', 'Spreadsheet for averages & bar charts', '1-page wellness takeaway poster'],
+          subtasks: [
+            'Draft 5 simple, respectful multiple-choice questions on sleep and water intake.',
+            'Collect anonymous responses from 12–15 classmates or family members.',
+            'Visualize patterns and share 3 evidence-backed study-break tips.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'bio_m1',
+                title: 'Evaluate PCMB vs. PCB + Informatics Practices workload',
+                desc: 'Speak with Class 11 seniors taking PCMB to realistically assess weekly study hours.',
+                source: 'PathPilot Stream Reality Check',
+                completed: false
+              },
+              {
+                id: 'bio_m2',
+                title: 'Review Class 10 Life Processes & Heredity chapters deeply',
+                desc: 'Connect genetics concepts to how DNA sequences are stored as digital data.',
+                source: 'NCERT Class 10 Science Bridge',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'bio_m3',
+                title: 'Explore NCBI / Foldit Protein Puzzle Beginner Level',
+                desc: 'Play Foldit’s free science puzzle game to see how spatial logic helps scientists fold proteins.',
+                source: 'Foldit Science Game (Univ. of Washington) • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'bio_m4',
+                title: 'Learn Python Basics for Counting DNA Base Pairs',
+                desc: 'Write a tiny 15-line free browser script that counts A, T, C, and G in a sample DNA string.',
+                source: 'Rosalind Bioinformatics Intro / Replit Free • check details on source',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'bio_m5',
+                title: 'Launch Project: Anonymized Sleep & Focus Pattern Study',
+                desc: 'Collect ethical peer survey data, chart correlations, and present findings.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'bio_m6',
+                title: 'Prepare an entry for IRIS National Fair or INSPIRE-MANAK',
+                desc: 'Frame your health/habit data project with clear methodology and ethical consent notes.',
+                source: 'DST INSPIRE-MANAK / IRIS Seed Index • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'robotics_ai',
+        title: 'Robotics, Embedded Systems & Applied AI',
+        tagline: 'Build smart physical devices and software tools that sense the world and automate everyday tasks.',
+        badgeColor: 'orange',
+        streamOptions: [
+          {
+            name: 'Science (PCM + Computer Science / Electronics)',
+            detail: 'Essential foundation for Robotics, Mechatronics, Electrical, and AI Engineering.'
+          },
+          {
+            name: 'Science (PCM) + Atal Tinkering Lab / Makerspace Club',
+            detail: 'Combines core physics/calculus prep with practical hardware prototyping.'
+          }
+        ],
+        tags: {
+          interests: ['robotics_hardware', 'tech_apps', 'climate'],
+          subjects: ['phy_math', 'comp_app'],
+          strengths: ['logic_puzzles', 'prototyping', 'observing'],
+          values: ['hands_on', 'real_world_impact', 'stability']
+        },
+        tradeOffs: {
+          pros: [
+            'Tangible, exciting feedback: you write code and watch sensors, motors, or simulations respond.',
+            'Strong demand across manufacturing, healthcare robotics, agri-tech, and mobility.'
+          ],
+          challenges: [
+            'Requires solid commitment to Physics and Mathematics through Class 11–12.',
+            'Debugging hardware and code takes patience when circuits don’t work on the first try.'
+          ]
+        },
+        alternatives: [
+          'Software Engineering & AI Systems',
+          'Mechanical & Aerospace Design',
+          'IoT & Smart Agriculture Hardware'
+        ],
+        starterProject: {
+          title: 'Virtual Smart Plant-Watering / Classroom Energy Alert Simulator',
+          summary: 'Build and test a working sensor-to-buzzer circuit virtually in Tinkercad Circuits (zero hardware cost!) before using physical components.',
+          budgetNote: 'Zero-cost using Autodesk Tinkercad free browser simulator (or school ATL lab).',
+          materials: ['Free browser account on Tinkercad Circuits', 'Optional: School Atal Tinkering Lab Arduino kit', 'Logic flowchart drawn on paper'],
+          subtasks: [
+            'Draw an IF-THEN logic diagram (e.g., IF soil moisture < 30%, turn ON LED/pump).',
+            'Simulate an Arduino + sensor circuit in Tinkercad Circuits for free.',
+            'Demo your working simulation to your Computer/Physics teacher or ATL mentor.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'rob_m1',
+                title: 'Strengthen Class 10 Electricity & Magnetic Effects concepts',
+                desc: 'Connect Ohm’s Law and circuits directly to how sensors and microcontrollers work.',
+                source: 'NCERT Class 10 Physics Bridge',
+                completed: false
+              },
+              {
+                id: 'rob_m2',
+                title: 'Check if your school or nearby hub has an Atal Tinkering Lab (ATL)',
+                desc: 'Ask your Science/Computer teacher about accessing school sensors, breadboards, or robotics clubs.',
+                source: 'AIM NITI Aayog ATL Directory • check details on source',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'rob_m3',
+                title: 'Complete 3 Interactive Circuit Labs on Tinkercad Circuits',
+                desc: 'Practice wiring virtual LEDs, ultrasonic distance sensors, and basic C++/block logic with zero hardware cost.',
+                source: 'Autodesk Tinkercad Learn • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'rob_m4',
+                title: 'Complete Google Teachable Machine Image/Sound Classifier Demo',
+                desc: 'Train a browser-based AI model in 15 minutes to recognize hand gestures or recyclable items.',
+                source: 'Google Teachable Machine • Free • check details on source',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'rob_m5',
+                title: 'Launch Project: Virtual Smart Alert Circuit Simulator',
+                desc: 'Build, test, and document your sensor-driven simulation in Tinkercad.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'rob_m6',
+                title: 'Draft a prototype proposal for ATL Marathon or INSPIRE-MANAK',
+                desc: 'Focus on solving a local school or community problem with a simple sensor workflow.',
+                source: 'ATL Marathon / INSPIRE Seed Index • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'policy_law',
+        title: 'Public Policy, Law & Digital Rights',
+        tagline: 'Shape fair rules, protect citizen rights in the AI era, and turn research and debate into civic impact.',
+        badgeColor: 'rose',
+        streamOptions: [
+          {
+            name: 'Humanities / Arts (Political Science, History, Economics, English)',
+            detail: 'Builds deep reading, constitutional literacy, and argumentation skills for CLAT / Policy.'
+          },
+          {
+            name: 'Commerce or Science + Legal Studies / English',
+            detail: 'All streams are eligible for 5-year Integrated Law (CLAT/AILET) and Public Policy!'
+          }
+        ],
+        tags: {
+          interests: ['society_debate', 'money_markets', 'design_art'],
+          subjects: ['sst_econ', 'english_lit'],
+          strengths: ['writing_research', 'explaining', 'organizing'],
+          values: ['helping_people', 'real_world_impact', 'creative_freedom']
+        },
+        tradeOffs: {
+          pros: [
+            'Open to students from any Class 11–12 stream; rewards sharp reading, writing, and empathy.',
+            'Emerging intersection with AI ethics, privacy law, and climate governance.'
+          ],
+          challenges: [
+            'Involves heavy reading, structured writing, and staying updated on current affairs.',
+            'Competitive entrance exams (like CLAT) test reading comprehension and logical reasoning.'
+          ]
+        },
+        alternatives: [
+          'Investigative Journalism & Civic Media',
+          'AI Ethics & Tech Governance Analyst',
+          'International Relations & Diplomacy'
+        ],
+        starterProject: {
+          title: 'Teen Digital Privacy & Deepfake Awareness Brief for Classmates',
+          summary: 'Research 3 real digital safety rules for teens in India, survey 10 peers on phone privacy habits, and write a crisp 2-page "Student Digital Rights Guide."',
+          budgetNote: 'Zero-cost using free PRS Legislative briefs and school bulletin/club sharing.',
+          materials: ['PRS India / Cyber Dost free public guides', 'Google Docs / Notion for clean layout', '10-question peer awareness check'],
+          subtasks: [
+            'Read a plain-English summary of teen data consent and online safety rules.',
+            'Ask 10 friends 3 quick questions about app permissions and deepfake awareness.',
+            'Publish a 2-page visual explainer for your school assembly or class group.'
+          ]
+        },
+        roadmapStages: [
+          {
+            stageTitle: 'Stage 1: Stream & Subject Foundation (Class 10 → 11)',
+            duration: 'Weeks 1–3',
+            milestones: [
+              {
+                id: 'pol_m1',
+                title: 'Explore Class 11 Political Science & Legal Studies electives',
+                desc: 'See how constitutional rights, governance, and real case studies are taught in Senior Secondary.',
+                source: 'CBSE Legal Studies / Political Science Curriculum • check details on source',
+                completed: false
+              },
+              {
+                id: 'pol_m2',
+                title: 'Start a weekly 20-minute current affairs reflection log',
+                desc: 'Pick 1 news topic every Sunday and write 3 bullet points: What happened, Who is affected, What rule applies.',
+                source: 'PathPilot Critical Thinking Habit',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 2: Core Foundational Skills',
+            duration: 'Weeks 4–7',
+            milestones: [
+              {
+                id: 'pol_m3',
+                title: 'Read 2 PRS Legislative Research "Bill Summaries" for Students',
+                desc: 'Learn how laws are drafted, debated, and analyzed without political jargon.',
+                source: 'PRS India (prsindia.org) • Free • check details on source',
+                completed: false
+              },
+              {
+                id: 'pol_m4',
+                title: 'Practice structured 3-minute persuasive speaking',
+                desc: 'Present both sides of a school or tech policy question (e.g., AI tools in homework) to a friend or parent.',
+                source: 'PathPilot Debate Drill',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 3: Hands-On Starter Project',
+            duration: 'Weeks 8–11',
+            milestones: [
+              {
+                id: 'pol_m5',
+                title: 'Launch Project: Teen Digital Privacy & Safety Guide',
+                desc: 'Survey 10 peers and create a 2-page practical digital rights guide.',
+                source: 'PathPilot Budget-Zero Project Lab',
+                completed: false
+              }
+            ]
+          },
+          {
+            stageTitle: 'Stage 4: Real-World Exploration & Competitions',
+            duration: 'Weeks 12+',
+            milestones: [
+              {
+                id: 'pol_m6',
+                title: 'Participate in a Youth Parliament, MUN, or National Essay Challenge',
+                desc: 'Use your digital rights brief as your research portfolio piece.',
+                source: 'National Youth Parliament / Civic Seed Index • check details on source',
+                completed: false
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Starter opportunity directory. Recheck every listing at its linked source.
+    const STARTER_OPPORTUNITIES = [
+      {
+        id: 'opp_iris',
+        title: 'IRIS National Fair (Initiative for Research & Innovation in STEM)',
+        type: 'Competition',
+        organizer: 'EXSTEMPLAR Education Linkages & DST',
+        eligibility: 'Students in Classes 5–12 (Individual or team of 2) with an original research project',
+        cost: 'Paid registration; confirm the current fee on the portal',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['flexible'],
+        pathIds: ['env_climate', 'comp_bio', 'robotics_ai'],
+        timelineGuidance: 'As of Dec 3, 2026, registration for the 2026 fair is closed. Keep your project idea and check the official portal for the next cycle.',
+        sourceBadge: '2026 cycle closed • next cycle TBD',
+        portalUrl: 'https://register.irisnationalfair.org/',
+        whyMatchTemplate: 'Helps turn a starter research idea into a formal submission; fees and project materials may apply.'
+      },
+      {
+        id: 'opp_inspire',
+        title: 'INSPIRE Awards – MANAK (Million Minds Augmenting National Aspirations)',
+        type: 'Scholarship & Grant',
+        organizer: 'Dept. of Science & Technology (DST), Govt. of India',
+        eligibility: 'Students in Classes 6–10 nominated through their school (up to 5 ideas per school)',
+        cost: 'Free + ₹10,000 prototype grant for selected ideas',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['env_climate', 'robotics_ai', 'comp_bio'],
+        timelineGuidance: 'As of Dec 3, 2026, FY 2026–27 nominations are closed. Ask a teacher or school leader about the next cycle; school nominations go through E-MIAS.',
+        sourceBadge: 'FY 2026–27 closed • school nomination',
+        portalUrl: 'https://www.inspireawards-dst.gov.in',
+        whyMatchTemplate: 'Designed specifically for Class 6–10 students and provides seed funding if your idea is shortlisted.'
+      },
+      {
+        id: 'opp_atl',
+        title: 'School Innovation Marathon (formerly ATL Marathon)',
+        type: 'Competition',
+        organizer: 'Atal Innovation Mission (AIM), NITI Aayog',
+        eligibility: 'School teams (Classes 6–12) from ATL and non-ATL schools across India',
+        cost: 'Free (Zero Entry Fee)',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['robotics_ai', 'env_climate', 'product_ux', 'comp_bio'],
+        timelineGuidance: 'Challenge themes and submission windows change each year. Check the official AIM page for the active cycle and school eligibility.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://aim.gov.in',
+        whyMatchTemplate: 'Open to both ATL and non-ATL schools—great for turning a community problem into a working prototype.'
+      },
+      {
+        id: 'opp_wwf',
+        title: 'WWF-India Wild Wisdom Global Challenge',
+        type: 'Competition',
+        organizer: 'WWF-India (World Wide Fund for Nature)',
+        eligibility: 'Middle & High School students (up to Class 10) registering via school or individual track',
+        cost: 'Check current school or individual registration fees',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['env_climate', 'comp_bio'],
+        timelineGuidance: 'Check the official academy site for current registration, school or individual participation, and age limits.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://academy.wwfindia.org',
+        whyMatchTemplate: 'Builds deep ecological literacy and connects you with India’s largest youth nature network.'
+      },
+      {
+        id: 'opp_nid_workshop',
+        title: 'NID Young Designers & Design Thinking Exposure Programs',
+        type: 'Workshop',
+        organizer: 'National Institute of Design (NID) / Outreach Centers',
+        eligibility: 'High school students (Classes 9–12) interested in visual & product problem solving',
+        cost: 'Program fees and fee support vary; check current notices',
+        locationMode: ['metro', 'remote'],
+        budgetFit: ['low_cost', 'flexible'],
+        pathIds: ['product_ux'],
+        timelineGuidance: 'Courses and outreach programs vary by center and date; check NID pages for current schedules, eligibility, and fees.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://www.nid.edu',
+        whyMatchTemplate: 'Gives you authentic studio exposure before you commit to design entrance prep in Class 11.'
+      },
+      {
+        id: 'opp_youth_parliament',
+        title: 'National Youth Parliament Scheme & Civic Policy Forums',
+        type: 'Workshop & Forum',
+        organizer: 'Ministry of Parliamentary Affairs / CBSE Civic Clubs',
+        eligibility: 'Students in Classes 9–12 participating through school or recognized youth forums',
+        cost: 'Free (Zero Entry Fee)',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['policy_law', 'fin_econ'],
+        timelineGuidance: 'Programs run through school and regional channels; check Ministry and CBSE notices for current schedules and participation rules.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://nyps.mpa.gov.in',
+        whyMatchTemplate: 'Sharpens structured debate, bill analysis, and public speaking in a real civic format.'
+      },
+      {
+        id: 'opp_rbi_quiz',
+        title: 'RBI90 / National Financial Literacy & Economics Olympiad',
+        type: 'Competition',
+        organizer: 'Reserve Bank of India (RBI) / NCERT Financial Education',
+        eligibility: 'High school students (Classes 9–12) across all streams',
+        cost: 'Free (Zero Entry Fee)',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['fin_econ', 'policy_law'],
+        timelineGuidance: 'Check RBI financial education pages and official notices for current competitions, eligibility, and dates.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://www.rbi.org.in',
+        whyMatchTemplate: 'Tests real-world understanding of money, banking, and economic policy without requiring Commerce background yet.'
+      },
+      {
+        id: 'opp_hackclub',
+        title: 'Hack Club & Open-Source Teen Builder Fellowships',
+        type: 'Early Program',
+        organizer: 'Hack Club Global Teen Engineering Community',
+        eligibility: 'Teenagers aged 13–18 worldwide (beginner-friendly, online)',
+        cost: 'Many activities are free; check the terms for each program',
+        locationMode: ['metro', 'tier2', 'remote'],
+        budgetFit: ['free', 'low_cost', 'flexible'],
+        pathIds: ['product_ux', 'robotics_ai', 'comp_bio'],
+        timelineGuidance: 'Programs and grants vary through the year; check Hack Club for active offers and current age and region requirements.',
+        sourceBadge: 'Official starting point • check current details',
+        portalUrl: 'https://hackclub.com',
+        whyMatchTemplate: 'Connects you with peer teen builders online so you can ship your first app or hardware project with zero budget.'
+      }
+    ];
+
+    // Student Demo Presets
+    const STUDENT_PRESETS = {
+      aarav: {
+        name: 'Aarav (Class 10)',
+        answers: {
+          interests: ['climate', 'health_bio'],
+          subjects: ['bio_chem', 'phy_math'],
+          strengths: ['observing', 'logic_puzzles'],
+          values: ['real_world_impact', 'hands_on'],
+          location: 'tier2',
+          budget: 'free'
+        },
+        selectedPathId: 'env_climate'
+      },
+      diya: {
+        name: 'Diya (Class 10)',
+        answers: {
+          interests: ['design_art', 'tech_apps'],
+          subjects: ['comp_app', 'fine_arts'],
+          strengths: ['prototyping', 'explaining'],
+          values: ['creative_freedom', 'helping_people'],
+          location: 'metro',
+          budget: 'low_cost'
+        },
+        selectedPathId: 'product_ux'
+      },
+      rohan: {
+        name: 'Rohan (Class 10)',
+        answers: {
+          interests: ['money_markets', 'society_debate'],
+          subjects: ['sst_econ', 'english_lit'],
+          strengths: ['writing_research', 'organizing'],
+          values: ['stability', 'real_world_impact'],
+          location: 'remote',
+          budget: 'free'
+        },
+        selectedPathId: 'fin_econ'
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'pathpilot_v1_state';
+
+    function getDefaultState() {
+      return {
+        studentName: 'Class 10 Explorer',
+        currentView: 'overview', // overview | assessment | paths | roadmap | opportunities | weekly
+        assessmentStep: 0,
+        assessmentCompleted: false,
+        answers: {
+          interests: [],
+          subjects: [],
+          strengths: [],
+          values: [],
+          location: 'tier2',
+          budget: 'free'
+        },
+        recommendedPathIds: ['env_climate', 'product_ux', 'fin_econ'],
+        selectedPathId: null,
+        // Per-path roadmap progress & customizations: { [pathId]: { stages: [...] } }
+        roadmaps: {},
+        // Saved/shortlisted opportunity IDs
+        savedOpportunities: [],
+        opportunityFilter: 'all',
+        // Weekly Action Plan managed by Personal AI Agent
+        weekNumber: 1,
+        weeklyTasks: [],
+        agentReasoning: 'Complete the 5-step discovery chat (or load a sample Class 10 profile) so I can connect your interests, stream options, and starter project into a calm weekly plan.',
+        completedReflections: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not persist state:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. RECOMMENDATION ENGINE & PERSONAL AI AGENT LOGIC
+    // =========================================================================
+
+    function computeTopThreePaths(answers) {
+      const scored = CAREER_PATHS.map(path => {
+        let score = 0;
+        const matchedReasons = [];
+
+        // Match interests (+3 each)
+        (answers.interests || []).forEach(intId => {
+          if (path.tags.interests.includes(intId)) {
+            score += 3;
+            const opt = ASSESSMENT_QUESTIONS[0].options.find(o => o.id === intId);
+            if (opt) matchedReasons.push(`curiosity in ${opt.label.toLowerCase()}`);
+          }
+        });
+
+        // Match subjects (+2.5 each)
+        (answers.subjects || []).forEach(subId => {
+          if (path.tags.subjects.includes(subId)) {
+            score += 2.5;
+            const opt = ASSESSMENT_QUESTIONS[1].options.find(o => o.id === subId);
+            if (opt) matchedReasons.push(`enjoyment of ${opt.label}`);
+          }
+        });
+
+        // Match strengths (+2 each)
+        (answers.strengths || []).forEach(strId => {
+          if (path.tags.strengths.includes(strId)) {
+            score += 2;
+            const opt = ASSESSMENT_QUESTIONS[2].options.find(o => o.id === strId);
+            if (opt) matchedReasons.push(`natural strength in ${opt.label.toLowerCase()}`);
+          }
+        });
+
+        // Match values (+2 each)
+        (answers.values || []).forEach(valId => {
+          if (path.tags.values.includes(valId)) {
+            score += 2;
+            const opt = ASSESSMENT_QUESTIONS[3].options.find(o => o.id === valId);
+            if (opt) matchedReasons.push(`priority on ${opt.label.toLowerCase()}`);
+          }
+        });
+
+        return { path, score, matchedReasons };
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.slice(0, 3);
+    }
+
+    function buildWhyItFitsText(pathObj, answers) {
+      const reasons = [];
+      (answers.interests || []).forEach(id => {
+        if (pathObj.tags.interests.includes(id)) {
+          const item = ASSESSMENT_QUESTIONS[0].options.find(o => o.id === id);
+          if (item) reasons.push(item.label);
+        }
+      });
+      (answers.subjects || []).forEach(id => {
+        if (pathObj.tags.subjects.includes(id)) {
+          const item = ASSESSMENT_QUESTIONS[1].options.find(o => o.id === id);
+          if (item) reasons.push(item.label);
+        }
+      });
+      (answers.strengths || []).forEach(id => {
+        if (pathObj.tags.strengths.includes(id)) {
+          const item = ASSESSMENT_QUESTIONS[2].options.find(o => o.id === id);
+          if (item) reasons.push(item.label.toLowerCase());
+        }
+      });
+
+      const budgetText = answers.budget === 'free'
+        ? '100% zero-cost learning resources and projects'
+        : answers.budget === 'low_cost'
+        ? 'free core modules with optional low-cost workshops'
+        : 'flexible hands-on exploration';
+
+      const locText = answers.location === 'remote'
+        ? 'online-first flexibility'
+        : answers.location === 'tier2'
+        ? 'local field/school adaptability'
+        : 'city lab & workshop opportunities';
+
+      if (reasons.length > 0) {
+        return `Connects your interest in ${reasons.slice(0, 3).join(', ')}—and works smoothly with ${budgetText} and ${locText}.`;
+      }
+      return `Offers a balanced, exploratory bridge from Class 10 subjects using ${budgetText} and ${locText}.`;
+    }
+
+    function ensureRoadmapForPath(pathId) {
+      if (!state.roadmaps[pathId]) {
+        const path = CAREER_PATHS.find(p => p.id === pathId);
+        if (!path) return null;
+        // Deep clone stages so user edits don't mutate seed data
+        state.roadmaps[pathId] = {
+          stages: JSON.parse(JSON.stringify(path.roadmapStages))
+        };
+      }
+      return state.roadmaps[pathId];
+    }
+
+    function getRoadmapProgress(pathId) {
+      const rm = ensureRoadmapForPath(pathId);
+      if (!rm) return { total: 0, completed: 0, percent: 0, nextMilestone: null, nextStageIdx: 0 };
+      let total = 0;
+      let completed = 0;
+      let nextMilestone = null;
+      let nextStageIdx = 0;
+
+      rm.stages.forEach((stage, sIdx) => {
+        stage.milestones.forEach(m => {
+          if (m.skipped) return;
+          total++;
+          if (m.completed) {
+            completed++;
+          } else if (!nextMilestone) {
+            nextMilestone = m;
+            nextStageIdx = sIdx;
+          }
+        });
+      });
+
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      return { total, completed, percent, nextMilestone, nextStageIdx };
+    }
+
+    // Personal AI Agent: Generates or recalibrates Weekly Action Plan
+    function generateAdaptiveWeeklyPlan(triggerReason = 'initial') {
+      const pathId = state.selectedPathId || state.recommendedPathIds[0] || 'env_climate';
+      const path = CAREER_PATHS.find(p => p.id === pathId);
+      const rm = ensureRoadmapForPath(pathId);
+      const progress = getRoadmapProgress(pathId);
+      const budgetLabel = state.answers.budget === 'free' ? 'Zero-Cost' : state.answers.budget === 'low_cost' ? 'Low-Cost' : 'Flexible';
+
+      // Find top matching opportunity for this path
+      const matchedOpp = STARTER_OPPORTUNITIES.find(o => o.pathIds.includes(pathId)) || STARTER_OPPORTUNITIES[0];
+
+      // Find up to 2 uncompleted milestones from roadmap
+      const upcomingMilestones = [];
+      rm.stages.forEach((stage, sIdx) => {
+        stage.milestones.forEach(m => {
+          if (!m.completed && !m.skipped && upcomingMilestones.length < 2) {
+            upcomingMilestones.push({ ...m, stageTitle: stage.stageTitle, stageIdx: sIdx });
+          }
+        });
+      });
+
+      const newTasks = [];
+
+      if (upcomingMilestones[0]) {
+        newTasks.push({
+          id: 'wt_' + Date.now() + '_1',
+          category: 'Roadmap Next Step',
+          linkedMilestoneId: upcomingMilestones[0].id,
+          title: upcomingMilestones[0].title,
+          detail: upcomingMilestones[0].desc,
+          estTime: '35 mins',
+          status: 'pending', // pending | done | skipped
+          altTask: {
+            title: `Skim a 10-minute overview video on ${path.title}`,
+            detail: 'Lower-friction warm-up step before diving into the full roadmap milestone.',
+            estTime: '15 mins'
+          }
+        });
+      }
+
+      if (upcomingMilestones[1]) {
+        newTasks.push({
+          id: 'wt_' + Date.now() + '_2',
+          category: 'Skill & Project Prep',
+          linkedMilestoneId: upcomingMilestones[1].id,
+          title: upcomingMilestones[1].title,
+          detail: upcomingMilestones[1].desc,
+          estTime: '45 mins',
+          status: 'pending',
+          altTask: {
+            title: `Set up your Starter Project folder: "${path.starterProject.title}"`,
+            detail: `Prepare the ${budgetLabel.toLowerCase()} materials list (${path.starterProject.materials[0]}).`,
+            estTime: '20 mins'
+          }
+        });
+      } else {
+        // If most milestones are done, push starter project execution
+        newTasks.push({
+          id: 'wt_' + Date.now() + '_2',
+          category: 'Starter Project Sprint',
+          linkedMilestoneId: null,
+          title: `Work on Step 1 of "${path.starterProject.title}"`,
+          detail: path.starterProject.subtasks[0],
+          estTime: '45 mins',
+          status: 'pending',
+          altTask: {
+            title: 'Write a 5-line reflection on what you learned so far',
+            detail: 'Capture key takeaways to share with a teacher or parent.',
+            estTime: '15 mins'
+          }
+        });
+      }
+
+      // Third task: Opportunity exploration based on the starter directory
+      newTasks.push({
+        id: 'wt_' + Date.now() + '_3',
+        category: 'Opportunity Check',
+        linkedOpportunityId: matchedOpp.id,
+        title: `Review eligibility for ${matchedOpp.title.split('(')[0].trim()}`,
+        detail: `Check official guidelines (${matchedOpp.timelineGuidance.split(';')[0]}) and note if you want to submit your starter project.`,
+        estTime: '20 mins',
+        status: 'pending',
+        altTask: {
+          title: 'Compare 2 alternative directions in the Three-Path Explorer',
+          detail: 'Double-check trade-offs so you feel confident in your chosen direction.',
+          estTime: '15 mins'
+        }
+      });
+
+      state.weeklyTasks = newTasks;
+
+      // Update transparent AI Reasoning summary
+      if (triggerReason === 'milestone_completed') {
+        state.agentReasoning = `Nice momentum! Because you just completed a roadmap milestone (${progress.completed}/${progress.total} done, ${progress.percent}%), I updated Week ${state.weekNumber} to focus on your next uncompleted milestone and aligned it with ${matchedOpp.title.split('(')[0].trim()}.`;
+      } else if (triggerReason === 'next_week') {
+        state.agentReasoning = `Welcome to Week ${state.weekNumber}! Based on your ${progress.percent}% progress in ${path.title} and your ${budgetLabel} preference, I sequenced bite-sized steps that move you closer to completing "${path.starterProject.title}".`;
+      } else if (triggerReason === 'path_selected') {
+        state.agentReasoning = `You chose to explore ${path.title}. I linked your Class 10 stream comparison, your first ${budgetLabel.toLowerCase()} skill module, and a matching source-linked opportunity into 3 manageable tasks for this week.`;
+      } else {
+        state.agentReasoning = `Tailored for ${state.studentName}: connecting your assessment profile, ${path.title} roadmap (${progress.percent}% complete), and ${budgetLabel} constraint into 3 realistic weekly steps.`;
+      }
+
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. VIEW & JOURNEY NAVIGATION
+    // =========================================================================
+
+    function getJourneyStepsStatus() {
+      const step1Done = state.assessmentCompleted;
+      const step2Done = Boolean(state.selectedPathId);
+      const rmProgress = state.selectedPathId ? getRoadmapProgress(state.selectedPathId) : { completed: 0 };
+      const step3Done = rmProgress.completed >= 1;
+      const step4Done = state.savedOpportunities.length >= 1 || state.weeklyTasks.some(t => t.linkedOpportunityId && t.status === 'done');
+      const step5Done = state.weeklyTasks.some(t => t.status === 'done') || state.weekNumber > 1;
+
+      return [
+        { num: 1, label: 'Assessment', view: 'assessment', done: step1Done },
+        { num: 2, label: 'Compare 3 Paths', view: 'paths', done: step2Done },
+        { num: 3, label: 'Roadmap & Project', view: 'roadmap', done: step3Done },
+        { num: 4, label: 'Opportunities', view: 'opportunities', done: step4Done },
+        { num: 5, label: 'Weekly AI Plan', view: 'weekly', done: step5Done }
+      ];
+    }
+
+    function renderHeaderNav() {
+      const steps = getJourneyStepsStatus();
+      const stepperEl = document.getElementById('journeyStepper');
+      if (stepperEl) {
+        stepperEl.innerHTML = steps.map((s, idx) => {
+          const isCurrent = state.currentView === s.view;
+          let pillClasses = 'bg-white border-warmborder text-muted hover:border-amber-300 hover:text-ink';
+          let badgeClasses = 'bg-stone-100 text-muted';
+
+          if (isCurrent) {
+            pillClasses = 'bg-amber-50 border-amber-400 text-amber-950 shadow-xs';
+            badgeClasses = 'bg-amber-600 text-white';
+          } else if (s.done) {
+            pillClasses = 'bg-teal-50/70 border-teal-200 text-teal-900 hover:bg-teal-50';
+            badgeClasses = 'bg-teal-600 text-white';
+          }
+
+          const connector = idx < steps.length - 1
+            ? `<span class="text-stone-300 text-xs select-none">→</span>`
+            : '';
+
+          return `
+            <button onclick="switchView('${s.view}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-medium transition-smooth ${pillClasses}">
+              <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${badgeClasses}">
+                ${s.done ? '✓' : s.num}
+              </span>
+              <span>${s.label}</span>
+            </button>
+            ${connector}
+          `;
+        }).join('');
+      }
+
+      // Highlight active workspace pill (desktop + mobile)
+      const views = ['overview', 'assessment', 'paths', 'roadmap', 'opportunities', 'weekly'];
+      views.forEach(v => {
+        const deskBtn = document.getElementById('nav-' + v);
+        const mobBtn = document.getElementById('mob-' + v);
+        const active = state.currentView === v;
+
+        if (deskBtn) {
+          deskBtn.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-ink shadow-xs transition-smooth'
+            : 'px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-smooth';
+        }
+        if (mobBtn) {
+          mobBtn.className = active
+            ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-ink text-white whitespace-nowrap transition-smooth'
+            : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-warmborder text-muted whitespace-nowrap transition-smooth';
+        }
+      });
+
+      // Update Student Badge
+      const badge = document.getElementById('currentStudentBadge');
+      if (badge) {
+        badge.textContent = state.studentName !== 'Class 10 Explorer'
+          ? `Active: ${state.studentName}`
+          : 'Load Sample Class 10 Student';
+      }
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. TOASTS & MODALS
+    // =========================================================================
+
+    function showToast(message, tone = 'teal') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const colors = tone === 'indigo'
+        ? 'bg-indigo-950 text-white border-indigo-700'
+        : tone === 'amber'
+        ? 'bg-amber-950 text-white border-amber-700'
+        : 'bg-teal-950 text-white border-teal-700';
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-medium transition-smooth ${colors}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${tone === 'indigo' ? 'bg-indigo-400' : tone === 'amber' ? 'bg-amber-400' : 'bg-teal-400'} shrink-0"></span>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function togglePresetMenu() {
+      const menu = document.getElementById('presetMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('presetDropdownWrapper');
+      const menu = document.getElementById('presetMenu');
+      if (wrapper && menu && !wrapper.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    function loadPreset(presetKey) {
+      const preset = STUDENT_PRESETS[presetKey];
+      if (!preset) return;
+
+      document.getElementById('presetMenu').classList.add('hidden');
+      state = getDefaultState();
+      state.studentName = preset.name;
+      state.answers = JSON.parse(JSON.stringify(preset.answers));
+      state.assessmentCompleted = true;
+      state.assessmentStep = 4;
+
+      const topThree = computeTopThreePaths(state.answers);
+      state.recommendedPathIds = topThree.map(item => item.path.id);
+      state.selectedPathId = preset.selectedPathId;
+      ensureRoadmapForPath(state.selectedPathId);
+
+      // Pre-save 1 matching opportunity for realistic demo state
+      const firstOpp = STARTER_OPPORTUNITIES.find(o => o.pathIds.includes(state.selectedPathId));
+      if (firstOpp) state.savedOpportunities = [firstOpp.id];
+
+      generateAdaptiveWeeklyPlan('initial');
+      state.currentView = 'overview';
+      saveState();
+      renderApp();
+      showToast(`Loaded ${preset.name}'s profile! Explore their 3 paths, roadmap & weekly AI plan.`, 'amber');
+    }
+
+    function openGuardrailsModal() {
+      document.getElementById('guardrailsModal').classList.remove('hidden');
+    }
+    function closeGuardrailsModal() {
+      document.getElementById('guardrailsModal').classList.add('hidden');
+    }
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+    function confirmReset() {
+      closeResetModal();
+      state = getDefaultState();
+      saveState();
+      renderApp();
+      showToast('Workspace cleared. Start fresh whenever you are ready!', 'teal');
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+
+    function renderApp() {
+      renderHeaderNav();
+      const main = document.getElementById('appMain');
+      if (!main) return;
+
+      switch (state.currentView) {
+        case 'assessment':
+          main.innerHTML = renderAssessmentView();
+          break;
+        case 'paths':
+          main.innerHTML = renderPathsView();
+          break;
+        case 'roadmap':
+          main.innerHTML = renderRoadmapView();
+          break;
+        case 'opportunities':
+          main.innerHTML = renderOpportunitiesView();
+          break;
+        case 'weekly':
+          main.innerHTML = renderWeeklyAgentView();
+          break;
+        case 'overview':
+        default:
+          main.innerHTML = renderOverviewView();
+          break;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 0: COMPANION OVERVIEW (Unified Dashboard)
+    // -------------------------------------------------------------------------
+    function renderOverviewView() {
+      const hasCompletedAssessment = state.assessmentCompleted;
+      const activePathId = state.selectedPathId || state.recommendedPathIds[0];
+      const activePath = CAREER_PATHS.find(p => p.id === activePathId);
+      const progress = activePath ? getRoadmapProgress(activePath.id) : { total: 0, completed: 0, percent: 0 };
+
+      if (state.weeklyTasks.length === 0) {
+        generateAdaptiveWeeklyPlan('initial');
+      }
+
+      const pendingTasks = state.weeklyTasks.filter(t => t.status === 'pending');
+      const doneTasks = state.weeklyTasks.filter(t => t.status === 'done');
+
+      return `
+        <div class="animate-view space-y-8">
+          <!-- Calm Hero Banner -->
+          <section class="pp-hero bg-white rounded-3xl border border-warmborder p-6 sm:p-8 lg:p-10 shadow-soft relative overflow-hidden">
+            <div class="pp-hero-copy max-w-3xl relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold mb-4">
+                <span>🧭 Explore directions, not fixed labels</span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-ink leading-tight">
+                From “I have no idea” to one practical next step.
+              </h1>
+              <p class="text-muted text-base sm:text-lg mt-4 leading-relaxed">
+                Explore a few directions, compare what each one takes, then build skills through a small project and a weekly plan you can change anytime.
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button onclick="switchView('assessment')" class="px-6 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-smooth inline-flex items-center gap-2">
+                  <span>${hasCompletedAssessment ? 'Update my discovery' : 'Start my discovery'}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <button onclick="switchView('paths')" class="px-5 py-3.5 rounded-2xl bg-warmbg hover:bg-stone-100 border border-warmborder text-ink font-semibold text-sm sm:text-base transition-smooth">
+                  Explore career paths
+                </button>
+              </div>
+            </div>
+
+            <aside class="pp-hero-glance" aria-label="Your next step at a glance">
+              <div class="pp-glance-head">
+                <span class="pp-glance-icon">✦</span>
+                <div>
+                  <p class="pp-glance-kicker">YOUR PATH, IN MOTION</p>
+                  <p class="pp-glance-title">A clear next step beats a perfect plan.</p>
+                </div>
+              </div>
+              <div class="pp-glance-path">
+                <span class="pp-glance-dot"></span>
+                <div>
+                  <span class="pp-glance-label">CURRENT DIRECTION</span>
+                  <strong>${hasCompletedAssessment ? activePath.title : 'Start with what interests you'}</strong>
+                </div>
+              </div>
+              <div class="pp-glance-path">
+                <span class="pp-glance-dot pp-glance-dot-teal"></span>
+                <div>
+                  <span class="pp-glance-label">NEXT SMALL ACTION</span>
+                  <strong>${hasCompletedAssessment ? (pendingTasks[0]?.title || 'Choose one idea to explore') : 'Answer a few quick prompts'}</strong>
+                </div>
+              </div>
+              <div class="pp-glance-footer">
+                <span>${progress.percent}% roadmap progress</span>
+                <button onclick="switchView('${hasCompletedAssessment ? 'weekly' : 'assessment'}')">${hasCompletedAssessment ? 'Open weekly plan' : 'Begin discovery'} <span aria-hidden="true">→</span></button>
+              </div>
+            </aside>
+
+            <!-- Decorative subtle compass arc -->
+            <div class="hidden xl:block absolute -right-12 -bottom-16 w-80 h-80 rounded-full border-[24px] border-amber-50/90 pointer-events-none"></div>
+          </section>
+
+          <!-- The Three Connected Building Blocks + Personal AI Agent Grid -->
+          <section>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display text-2xl font-bold text-ink">Your Connected Exploration Workspace</h2>
+                <p class="text-sm text-muted">Discovery, practice, and real-world options stay connected—and you can change direction anytime.</p>
+              </div>
+              <span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-auto">
+                Active Focus: ${state.selectedPathId ? activePath.title : 'Exploring Options'}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Building Block 1 -->
+              <div class="bg-white rounded-3xl border border-warmborder p-6 shadow-soft hover:shadow-card-hover transition-smooth flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 font-bold text-sm flex items-center justify-center">1</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${hasCompletedAssessment ? 'bg-teal-50 text-teal-700 border border-teal-200' : 'bg-stone-100 text-muted'}">
+                      ${hasCompletedAssessment ? 'Profile Active' : 'Step 1 Ready'}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-ink">Discover a Direction</h3>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Answer 5 conversational prompts about your curiosities, favorite subjects, strengths, values, and budget/location.
+                  </p>
+                  <div class="mt-4 p-3 rounded-2xl bg-warmbg border border-warmborder/80 text-xs text-ink">
+                    ${hasCompletedAssessment
+                      ? `<strong>Your Profile:</strong> ${state.answers.interests.length} interests • ${state.answers.budget === 'free' ? 'Zero-cost filter' : state.answers.budget === 'low_cost' ? 'Low-cost filter' : 'Flexible budget'}`
+                      : 'No single "perfect career" label—just 3 honest directions with trade-offs.'}
+                  </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-warmborder/70 flex items-center justify-between">
+                  <button onclick="switchView('assessment')" class="text-sm font-bold text-amber-700 hover:text-amber-800 inline-flex items-center gap-1">
+                    <span>${hasCompletedAssessment ? 'Review Answers' : 'Begin Discovery'}</span>
+                    <span>→</span>
+                  </button>
+                  <button onclick="switchView('paths')" class="text-xs font-semibold text-muted hover:text-ink">
+                    See 3 Paths
+                  </button>
+                </div>
+              </div>
+
+              <!-- Building Block 2 -->
+              <div class="bg-white rounded-3xl border border-warmborder p-6 shadow-soft hover:shadow-card-hover transition-smooth flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-xl bg-teal-100 text-teal-800 font-bold text-sm flex items-center justify-center">2</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+                      ${progress.completed}/${progress.total} Milestones
+                    </span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-ink">Build a Roadmap & Project</h3>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Staged Class 11 stream guidance, free foundational skills, and a budget-aware starter project you can customize.
+                  </p>
+                  <div class="mt-4 p-3 rounded-2xl bg-warmbg border border-warmborder/80 text-xs">
+                    <div class="flex justify-between font-semibold text-ink mb-1.5">
+                      <span class="truncate pr-2">${activePath.title}</span>
+                      <span>${progress.percent}%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+                      <div class="h-full bg-teal-600 rounded-full transition-smooth" style="width: ${progress.percent}%"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-warmborder/70 flex items-center justify-between">
+                  <button onclick="switchView('roadmap')" class="text-sm font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
+                    <span>Open Personal Roadmap</span>
+                    <span>→</span>
+                  </button>
+                  <span class="text-xs text-muted">Starter Project Ready</span>
+                </div>
+              </div>
+
+              <!-- Building Block 3 -->
+              <div class="bg-white rounded-3xl border border-warmborder p-6 shadow-soft hover:shadow-card-hover transition-smooth flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="w-9 h-9 rounded-xl bg-orange-100 text-orange-800 font-bold text-sm flex items-center justify-center">3</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-ink">
+                    ${STARTER_OPPORTUNITIES.length} Starter Listings
+                    </span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-ink">Find Relevant Opportunities</h3>
+                  <p class="text-sm text-muted mt-2 leading-relaxed">
+                    Age-appropriate competitions, workshops, and scholarships with transparent eligibility, sources, and match reasons.
+                  </p>
+                  <div class="mt-4 p-3 rounded-2xl bg-warmbg border border-warmborder/80 text-xs text-ink">
+                    <strong>Check before applying:</strong> Each suggestion links to a source page; dates and eligibility can change.
+                  </div>
+                </div>
+                <div class="mt-5 pt-4 border-t border-warmborder/70 flex items-center justify-between">
+                  <button onclick="switchView('opportunities')" class="text-sm font-bold text-orange-700 hover:text-orange-800 inline-flex items-center gap-1">
+                    <span>Browse Matched Listings</span>
+                    <span>→</span>
+                  </button>
+                  <span class="text-xs text-muted">${state.savedOpportunities.length} Shortlisted</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Personal AI Agent Live Preview Strip -->
+          <section class="bg-white rounded-3xl border border-indigo-200/90 p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-warmborder">
+              <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-ink">Personal AI Agent • Week ${state.weekNumber} Action Plan</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      ${doneTasks.length}/${state.weeklyTasks.length} Completed
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-indigo-950/80 mt-1.5 bg-indigo-50/70 px-3.5 py-2 rounded-xl border border-indigo-100">
+                    <strong>Agent Reasoning:</strong> ${state.agentReasoning}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="switchView('weekly')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition-smooth">
+                  Open Interactive Weekly Plan →
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+              ${state.weeklyTasks.map((task, idx) => `
+                <div class="p-4 rounded-2xl border ${task.status === 'done' ? 'bg-teal-50/50 border-teal-200' : 'bg-warmbg border-warmborder'} flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+                      <span class="${task.status === 'done' ? 'text-teal-700' : 'text-indigo-700'}">${task.category}</span>
+                      <span class="text-muted">${task.estTime}</span>
+                    </div>
+                    <p class="text-sm font-bold text-ink ${task.status === 'done' ? 'line-through opacity-70' : ''}">${task.title}</p>
+                    <p class="text-xs text-muted mt-1 line-clamp-2">${task.detail}</p>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-warmborder/70 flex items-center justify-between">
+                    ${task.status === 'done'
+                      ? `<span class="text-xs font-bold text-teal-700">✓ Completed</span>`
+                      : `<button onclick="completeWeeklyTask('${task.id}')" class="text-xs font-bold text-indigo-700 hover:text-indigo-900">Mark Done ✓</button>`
+                    }
+                    <button onclick="switchView('weekly')" class="text-xs text-muted hover:text-ink">Edit / Swap</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: DISCOVER A DIRECTION (5-Step Conversational Assessment)
+    // -------------------------------------------------------------------------
+    function renderAssessmentView() {
+      const qIndex = state.assessmentStep;
+      const question = ASSESSMENT_QUESTIONS[qIndex];
+      const totalSteps = ASSESSMENT_QUESTIONS.length;
+
+      let optionsHtml = '';
+      if (question.type === 'multi') {
+        const selectedArr = state.answers[question.id] || [];
+        optionsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+            ${question.options.map(opt => {
+              const isSelected = selectedArr.includes(opt.id);
+              return `
+                <button type="button" onclick="toggleAssessmentOption('${question.id}', '${opt.id}', ${question.max})"
+                  class="text-left p-4 rounded-2xl border-2 transition-smooth flex items-center justify-between gap-3 ${
+                    isSelected
+                      ? 'border-amber-500 bg-amber-50/70 text-ink shadow-xs'
+                      : 'border-warmborder bg-white hover:border-amber-300 text-ink'
+                  }">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">${opt.icon}</span>
+                    <span class="text-sm sm:text-base font-semibold">${opt.label}</span>
+                  </div>
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                    isSelected ? 'bg-amber-600 text-white' : 'bg-stone-100 text-muted'
+                  }">
+                    ${isSelected ? '✓' : '+'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <p class="text-xs text-muted mt-3">
+            Selected: <strong>${selectedArr.length}</strong> of up to ${question.max} choices
+          </p>
+        `;
+      } else if (question.type === 'constraints') {
+        optionsHtml = `
+          <div class="mt-6 space-y-6">
+            <!-- Location -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2.5">1. Where are you based?</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${question.locationOptions.map(loc => {
+                  const active = state.answers.location === loc.id;
+                  return `
+                    <button type="button" onclick="setConstraint('location', '${loc.id}')"
+                      class="text-left p-4 rounded-2xl border-2 transition-smooth ${
+                        active ? 'border-amber-500 bg-amber-50/70' : 'border-warmborder bg-white hover:border-amber-300'
+                      }">
+                      <p class="text-sm font-bold text-ink">${loc.label}</p>
+                      <p class="text-xs text-muted mt-1 leading-relaxed">${loc.desc}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Budget -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-2.5">2. Resource & Program Budget Preference</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${question.budgetOptions.map(bud => {
+                  const active = state.answers.budget === bud.id;
+                  return `
+                    <button type="button" onclick="setConstraint('budget', '${bud.id}')"
+                      class="text-left p-4 rounded-2xl border-2 transition-smooth ${
+                        active ? 'border-teal-600 bg-teal-50/60' : 'border-warmborder bg-white hover:border-teal-300'
+                      }">
+                      <p class="text-sm font-bold text-ink">${bud.label}</p>
+                      <p class="text-xs text-muted mt-1 leading-relaxed">${bud.desc}</p>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="animate-view max-w-3xl mx-auto">
+          <!-- Transparency Framing Note -->
+          <div class="mb-5 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/90 flex items-start gap-3">
+            <span class="text-lg">💡</span>
+            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <strong>This isn’t a test with right or wrong answers.</strong> Your choices help PathPilot propose <strong>three distinct directions</strong> with honest trade-offs—so you can test ideas through small projects before locking in anything.
+            </p>
+          </div>
+
+          <!-- Conversational Assessment Card -->
+          <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 lg:p-10 shadow-soft">
+            <!-- Step Progress Dots -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="flex items-center gap-2">
+                ${ASSESSMENT_QUESTIONS.map((q, idx) => `
+                  <button onclick="goToAssessmentStep(${idx})" class="h-2.5 rounded-full transition-smooth ${
+                    idx === qIndex ? 'w-10 bg-amber-600' : idx < qIndex ? 'w-4 bg-teal-500' : 'w-4 bg-stone-200'
+                  }" title="Step ${idx + 1}"></button>
+                `).join('')}
+              </div>
+              <span class="text-xs font-bold text-muted">Step ${qIndex + 1} of ${totalSteps}</span>
+            </div>
+
+            <!-- Question Header -->
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-snug">
+              ${question.title}
+            </h2>
+            <p class="text-sm sm:text-base text-muted mt-2">
+              ${question.subtitle}
+            </p>
+
+            <!-- Interactive Options -->
+            ${optionsHtml}
+
+            <!-- Navigation Footer -->
+            <div class="mt-8 pt-6 border-t border-warmborder flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="prevAssessmentStep()" ${qIndex === 0 ? 'disabled' : ''}
+                class="px-5 py-2.5 rounded-xl border border-warmborder text-sm font-semibold text-ink hover:bg-stone-50 disabled:opacity-40 disabled:pointer-events-none transition-smooth">
+                ← Previous
+              </button>
+
+              ${qIndex < totalSteps - 1
+                ? `<button type="button" onclick="nextAssessmentStep()"
+                    class="px-6 py-3 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-smooth">
+                    Continue →
+                  </button>`
+                : `<button type="button" onclick="finishAssessment()"
+                    class="px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm sm:text-base font-bold shadow-sm transition-smooth inline-flex items-center gap-2">
+                    <span>Reveal My 3 Possible Directions</span>
+                    <span>→</span>
+                  </button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAssessmentOption(category, optionId, maxAllowed) {
+      const current = state.answers[category] || [];
+      const exists = current.includes(optionId);
+      if (exists) {
+        state.answers[category] = current.filter(id => id !== optionId);
+      } else {
+        if (current.length >= maxAllowed) {
+          showToast(`You can select up to ${maxAllowed} options here—unselect one first to swap.`, 'amber');
+          return;
+        }
+        state.answers[category] = [...current, optionId];
+      }
+      saveState();
+      renderApp();
+    }
+
+    function setConstraint(key, val) {
+      state.answers[key] = val;
+      saveState();
+      renderApp();
+    }
+
+    function goToAssessmentStep(idx) {
+      state.assessmentStep = idx;
+      saveState();
+      renderApp();
+    }
+
+    function prevAssessmentStep() {
+      if (state.assessmentStep > 0) {
+        state.assessmentStep--;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function nextAssessmentStep() {
+      const currentQ = ASSESSMENT_QUESTIONS[state.assessmentStep];
+      if (currentQ.type === 'multi') {
+        const picked = state.answers[currentQ.id] || [];
+        if (picked.length === 0) {
+          showToast('Pick at least 1 option that feels closest to you (you can change it anytime!).', 'amber');
+          return;
+        }
+      }
+      if (state.assessmentStep < ASSESSMENT_QUESTIONS.length - 1) {
+        state.assessmentStep++;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function finishAssessment() {
+      state.assessmentCompleted = true;
+      const topThree = computeTopThreePaths(state.answers);
+      state.recommendedPathIds = topThree.map(item => item.path.id);
+      if (!state.selectedPathId || !state.recommendedPathIds.includes(state.selectedPathId)) {
+        state.selectedPathId = state.recommendedPathIds[0];
+      }
+      ensureRoadmapForPath(state.selectedPathId);
+      generateAdaptiveWeeklyPlan('initial');
+      saveState();
+      switchView('paths');
+      showToast('Here are 3 distinct directions tailored to your choices—compare their trade-offs!', 'teal');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: THREE-PATH RECOMMENDATION & TRADE-OFF EXPLORER
+    // -------------------------------------------------------------------------
+    function renderPathsView() {
+      const ranked = computeTopThreePaths(state.answers);
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Header -->
+          <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 mb-2">
+                Step 2 • Three-Path Explorer
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Three Directions Worth Exploring</h2>
+              <p class="text-sm text-muted mt-1 max-w-2xl">
+                Notice how each path connects different Class 11–12 streams to real projects. Compare the honest trade-offs and pick one to test first—you can switch paths anytime.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="switchView('assessment')" class="px-4 py-2.5 rounded-xl border border-warmborder text-xs sm:text-sm font-semibold text-ink hover:bg-stone-50 transition-smooth">
+                ← Edit My Inputs
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Path Comparison Cards -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            ${ranked.map((item, idx) => {
+              const p = item.path;
+              const isChosen = state.selectedPathId === p.id;
+              const whyText = buildWhyItFitsText(p, state.answers);
+
+              return `
+                <article class="bg-white rounded-3xl border-2 ${isChosen ? 'border-teal-600 shadow-card-hover' : 'border-warmborder shadow-soft'} p-6 flex flex-col justify-between transition-smooth">
+                  <div>
+                    <!-- Top Rank & Active Badge -->
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100 text-ink">
+                        Direction #${idx + 1}
+                      </span>
+                      ${isChosen
+                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-600 text-white">✓ Active Roadmap</span>`
+                        : `<span class="text-xs text-muted font-medium">Alternative Option</span>`
+                      }
+                    </div>
+
+                    <h3 class="font-display text-xl font-bold text-ink leading-snug">${p.title}</h3>
+                    <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">${p.tagline}</p>
+
+                    <!-- Why This Fits You -->
+                    <div class="mt-4 p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200/80">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-teal-900 mb-1">Why This Fits You</p>
+                      <p class="text-xs text-teal-950 leading-relaxed">${whyText}</p>
+                    </div>
+
+                    <!-- Class 11/12 Stream Options -->
+                    <div class="mt-4">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Class 11–12 Stream Options</p>
+                      <div class="space-y-2">
+                        ${p.streamOptions.map(st => `
+                          <div class="p-2.5 rounded-xl bg-warmbg border border-warmborder/80">
+                            <p class="text-xs font-bold text-ink">${st.name}</p>
+                            <p class="text-[11px] text-muted mt-0.5">${st.detail}</p>
+                          </div>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Honest Trade-Offs & Reality Check -->
+                    <div class="mt-4 space-y-2.5">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-muted">Honest Trade-Offs & Reality Check</p>
+                      <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
+                        <p class="text-[11px] font-bold text-emerald-900 mb-1">Strengths & Upsides</p>
+                        <ul class="text-xs text-emerald-950 space-y-1 list-disc pl-4">
+                          ${p.tradeOffs.pros.map(pro => `<li>${pro}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
+                        <p class="text-[11px] font-bold text-amber-900 mb-1">Things to Keep in Mind</p>
+                        <ul class="text-xs text-amber-950 space-y-1 list-disc pl-4">
+                          ${p.tradeOffs.challenges.map(ch => `<li>${ch}</li>`).join('')}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <!-- Related Alternatives -->
+                    <div class="mt-4">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5">Related Adjacent Paths</p>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${p.alternatives.map(alt => `
+                          <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-ink text-[11px] font-medium">${alt}</span>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- CTA Button -->
+                  <div class="mt-6 pt-4 border-t border-warmborder">
+                    <button onclick="choosePath('${p.id}')"
+                      class="w-full py-3 px-4 rounded-xl font-bold text-sm transition-smooth flex items-center justify-center gap-2 ${
+                        isChosen
+                          ? 'bg-teal-600 hover:bg-teal-700 text-white'
+                          : 'bg-amber-600 hover:bg-amber-700 text-white shadow-xs'
+                      }">
+                      <span>${isChosen ? 'Open My Active Roadmap' : 'Choose This Direction & Build Roadmap'}</span>
+                      <span>→</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function choosePath(pathId) {
+      state.selectedPathId = pathId;
+      ensureRoadmapForPath(pathId);
+      generateAdaptiveWeeklyPlan('path_selected');
+      saveState();
+      switchView('roadmap');
+      const path = CAREER_PATHS.find(p => p.id === pathId);
+      showToast(`Roadmap & Weekly Action Plan built for ${path.title}!`, 'teal');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: STAGED PERSONAL ROADMAP & STARTER PROJECT
+    // -------------------------------------------------------------------------
+    function renderRoadmapView() {
+      const pathId = state.selectedPathId || state.recommendedPathIds[0] || 'env_climate';
+      const path = CAREER_PATHS.find(p => p.id === pathId);
+      const rm = ensureRoadmapForPath(pathId);
+      const progress = getRoadmapProgress(pathId);
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Top Roadmap Header & Path Switcher -->
+          <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">
+                    Step 3 • Staged Personal Roadmap
+                  </span>
+                  <button onclick="switchView('paths')" class="text-xs font-semibold text-amber-700 hover:underline">
+                    Switch / Compare 3 Paths
+                  </button>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">${path.title}</h2>
+                <p class="text-sm text-muted mt-1">${path.tagline}</p>
+              </div>
+
+              <!-- Progress & Primary Prototype Action -->
+              <div class="bg-warmbg rounded-2xl border border-warmborder p-4 lg:w-80 shrink-0">
+                <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
+                  <span>Roadmap Progress</span>
+                  <span class="text-teal-700">${progress.completed} of ${progress.total} (${progress.percent}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-stone-200 overflow-hidden mb-3">
+                  <div class="h-full bg-teal-600 rounded-full transition-smooth" style="width: ${progress.percent}%"></div>
+                </div>
+                ${progress.nextMilestone
+                  ? `<button onclick="completeNextMilestoneAndAdapt('${path.id}')" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-smooth">
+                      Complete Next Milestone & Adapt Weekly Plan
+                    </button>`
+                  : `<div class="text-xs font-bold text-teal-700 text-center py-1">🎉 All active milestones completed!</div>`
+                }
+              </div>
+            </div>
+
+            <!-- Controls Bar: Add Custom Milestone + Jump to Opportunities -->
+            <div class="mt-6 pt-5 border-t border-warmborder flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openAddMilestoneModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-smooth">
+                  <span>+ Add Custom Milestone</span>
+                </button>
+                <button onclick="switchView('opportunities')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-stone-50 text-ink border border-warmborder text-xs font-semibold transition-smooth">
+                  <span>Explore Matched Competitions →</span>
+                </button>
+              </div>
+              <span class="text-xs text-muted">Tip: Check off, edit, or skip any step—your plan stays under your control.</span>
+            </div>
+          </div>
+
+          <!-- Hands-On Starter Project Spotlight Card -->
+          <div class="bg-gradient-to-br from-amber-50/90 via-white to-teal-50/50 rounded-3xl border border-amber-200/90 p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white mb-3">
+                  🛠️ Recommended Hands-On Starter Project
+                </span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-ink">${path.starterProject.title}</h3>
+                <p class="text-sm text-ink/90 mt-2 leading-relaxed">${path.starterProject.summary}</p>
+                <p class="text-xs font-semibold text-teal-800 mt-2">
+                  ✓ ${path.starterProject.budgetNote}
+                </p>
+
+                <div class="mt-4">
+                  <p class="text-xs font-bold uppercase tracking-wider text-muted mb-2">3-Step Mini-Project Checklist</p>
+                  <ol class="space-y-1.5 text-xs sm:text-sm text-ink list-decimal pl-5">
+                    ${path.starterProject.subtasks.map(st => `<li>${st}</li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+
+              <div class="bg-white/90 rounded-2xl border border-warmborder p-4 lg:w-72 shrink-0">
+                <p class="text-xs font-bold uppercase tracking-wider text-muted mb-2">What You Need</p>
+                <ul class="space-y-2 text-xs text-ink">
+                  ${path.starterProject.materials.map(mat => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-teal-600 font-bold">•</span>
+                      <span>${mat}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+                <button onclick="addStarterProjectToWeekly('${path.id}')" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-ink hover:bg-slate-800 text-white text-xs font-bold transition-smooth">
+                  + Add Project Sprint to This Week
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Staged Roadmap Cards -->
+          <div class="space-y-5">
+            ${rm.stages.map((stage, sIdx) => `
+              <section class="bg-white rounded-3xl border border-warmborder p-6 shadow-soft">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-warmborder/80">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-teal-700">${stage.duration}</span>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-ink">${stage.stageTitle}</h3>
+                  </div>
+                  <button onclick="openAddMilestoneModal(${sIdx})" class="text-xs font-semibold text-muted hover:text-ink px-3 py-1.5 rounded-lg border border-warmborder hover:bg-stone-50">
+                    + Add Step Here
+                  </button>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                  ${stage.milestones.map(m => `
+                    <div class="p-4 rounded-2xl border transition-smooth ${
+                      m.skipped
+                        ? 'bg-stone-50/80 border-stone-200 opacity-60'
+                        : m.completed
+                        ? 'bg-teal-50/50 border-teal-200'
+                        : 'bg-warmbg border-warmborder hover:border-amber-300'
+                    }">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                          <button onclick="toggleMilestoneComplete('${path.id}', ${sIdx}, '${m.id}')"
+                            class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-bold shrink-0 transition-smooth ${
+                              m.completed
+                                ? 'bg-teal-600 border-teal-600 text-white'
+                                : 'bg-white border-stone-300 hover:border-teal-500 text-transparent'
+                            }" title="Mark complete">
+                            ✓
+                          </button>
+                          <div>
+                            <p class="text-sm sm:text-base font-bold text-ink ${m.completed ? 'line-through text-muted' : ''}">
+                              ${m.title}
+                              ${m.skipped ? '<span class="ml-2 text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-200 text-stone-700 no-underline">Skipped</span>' : ''}
+                            </p>
+                            <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">${m.desc}</p>
+                            ${m.source ? `<p class="text-[11px] font-medium text-teal-800 mt-1.5">Source: ${m.source}</p>` : ''}
+                          </div>
+                        </div>
+
+                        <!-- Student Control Actions: Edit / Skip -->
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button onclick="openEditMilestoneModal('${path.id}', ${sIdx}, '${m.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-muted hover:text-ink hover:bg-white border border-transparent hover:border-warmborder">
+                            Edit
+                          </button>
+                          <button onclick="toggleMilestoneSkip('${path.id}', ${sIdx}, '${m.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-muted hover:text-amber-800 hover:bg-white border border-transparent hover:border-warmborder">
+                            ${m.skipped ? 'Restore' : 'Skip'}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleMilestoneComplete(pathId, stageIdx, milestoneId) {
+      const rm = ensureRoadmapForPath(pathId);
+      const milestone = rm.stages[stageIdx].milestones.find(m => m.id === milestoneId);
+      if (!milestone) return;
+
+      milestone.completed = !milestone.completed;
+      if (milestone.completed) {
+        milestone.skipped = false;
+        generateAdaptiveWeeklyPlan('milestone_completed');
+        showToast('Milestone completed! Your Personal AI Agent adapted your Weekly Plan.', 'indigo');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function completeNextMilestoneAndAdapt(pathId) {
+      const progress = getRoadmapProgress(pathId);
+      if (!progress.nextMilestone) return;
+      toggleMilestoneComplete(pathId, progress.nextStageIdx, progress.nextMilestone.id);
+    }
+
+    function toggleMilestoneSkip(pathId, stageIdx, milestoneId) {
+      const rm = ensureRoadmapForPath(pathId);
+      const milestone = rm.stages[stageIdx].milestones.find(m => m.id === milestoneId);
+      if (!milestone) return;
+
+      milestone.skipped = !milestone.skipped;
+      if (milestone.skipped) milestone.completed = false;
+      saveState();
+      renderApp();
+      showToast(milestone.skipped ? 'Milestone skipped—your roadmap stays flexible.' : 'Milestone restored.', 'amber');
+    }
+
+    function addStarterProjectToWeekly(pathId) {
+      const path = CAREER_PATHS.find(p => p.id === pathId);
+      if (!path) return;
+      state.weeklyTasks.unshift({
+        id: 'wt_proj_' + Date.now(),
+        category: 'Starter Project Sprint',
+        title: `Start "${path.starterProject.title}" — Step 1`,
+        detail: path.starterProject.subtasks[0],
+        estTime: '40 mins',
+        status: 'pending',
+        altTask: {
+          title: `Gather free materials for "${path.starterProject.title}"`,
+          detail: path.starterProject.materials.join(', '),
+          estTime: '15 mins'
+        }
+      });
+      state.agentReasoning = `You added your starter project ("${path.starterProject.title}") directly into Week ${state.weekNumber}'s queue so you can build hands-on proof right away.`;
+      saveState();
+      switchView('weekly');
+      showToast('Starter project sprint added to your Weekly AI Action Plan!', 'indigo');
+    }
+
+    // Milestone Modal Controls
+    function openAddMilestoneModal(stageIdx = 0) {
+      document.getElementById('milestoneModalTitle').textContent = 'Add Custom Milestone';
+      document.getElementById('editMilestoneStageIdx').value = '';
+      document.getElementById('editMilestoneId').value = '';
+      document.getElementById('milestoneStageSelect').value = String(stageIdx);
+      document.getElementById('milestoneStageSelect').disabled = false;
+      document.getElementById('milestoneTitleInput').value = '';
+      document.getElementById('milestoneDescInput').value = '';
+      document.getElementById('milestoneModal').classList.remove('hidden');
+    }
+
+    function openEditMilestoneModal(pathId, stageIdx, milestoneId) {
+      const rm = ensureRoadmapForPath(pathId);
+      const m = rm.stages[stageIdx].milestones.find(item => item.id === milestoneId);
+      if (!m) return;
+
+      document.getElementById('milestoneModalTitle').textContent = 'Edit Roadmap Milestone';
+      document.getElementById('editMilestoneStageIdx').value = String(stageIdx);
+      document.getElementById('editMilestoneId').value = milestoneId;
+      document.getElementById('milestoneStageSelect').value = String(stageIdx);
+      document.getElementById('milestoneStageSelect').disabled = true;
+      document.getElementById('milestoneTitleInput').value = m.title;
+      document.getElementById('milestoneDescInput').value = m.desc;
+      document.getElementById('milestoneModal').classList.remove('hidden');
+    }
+
+    function closeMilestoneModal() {
+      document.getElementById('milestoneModal').classList.add('hidden');
+    }
+
+    function saveMilestoneModal(e) {
+      e.preventDefault();
+      const pathId = state.selectedPathId || state.recommendedPathIds[0] || 'env_climate';
+      const rm = ensureRoadmapForPath(pathId);
+      const existingId = document.getElementById('editMilestoneId').value;
+      const stageIdx = parseInt(document.getElementById('milestoneStageSelect').value, 10);
+      const title = document.getElementById('milestoneTitleInput').value.trim();
+      const desc = document.getElementById('milestoneDescInput').value.trim() || 'Student-defined milestone.';
+
+      if (!title) return;
+
+      if (existingId) {
+        const origStage = parseInt(document.getElementById('editMilestoneStageIdx').value, 10);
+        const m = rm.stages[origStage].milestones.find(item => item.id === existingId);
+        if (m) {
+          m.title = title;
+          m.desc = desc;
+        }
+        showToast('Milestone updated!', 'teal');
+      } else {
+        rm.stages[stageIdx].milestones.push({
+          id: 'custom_' + Date.now(),
+          title,
+          desc,
+          source: 'Added by Student • Personal Goal',
+          completed: false
+        });
+        showToast('Custom milestone added to your roadmap!', 'teal');
+      }
+
+      closeMilestoneModal();
+      saveState();
+      renderApp();
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: STARTER OPPORTUNITIES
+    // -------------------------------------------------------------------------
+    function renderOpportunitiesView() {
+      const pathId = state.selectedPathId || state.recommendedPathIds[0] || 'env_climate';
+      const activePath = CAREER_PATHS.find(p => p.id === pathId);
+      const filter = state.opportunityFilter || 'all';
+
+      // Filter & sort opportunities so active path + student budget appear first
+      let list = STARTER_OPPORTUNITIES.map(opp => {
+        const matchesActivePath = opp.pathIds.includes(pathId);
+        const matchesBudget = opp.budgetFit.includes(state.answers.budget || 'free');
+        return { ...opp, matchesActivePath, matchesBudget };
+      });
+
+      if (filter === 'matched') {
+        list = list.filter(o => o.matchesActivePath);
+      } else if (filter === 'free') {
+        list = list.filter(o => o.cost.toLowerCase().includes('free'));
+      } else if (filter === 'saved') {
+        list = list.filter(o => state.savedOpportunities.includes(o.id));
+      }
+
+      list.sort((a, b) => (b.matchesActivePath ? 1 : 0) - (a.matchesActivePath ? 1 : 0));
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Opportunity directory header -->
+          <div class="bg-white rounded-3xl border border-warmborder p-6 sm:p-8 shadow-soft">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-800 border border-orange-200 mb-2">
+                  Step 4 • Opportunity Explorer
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Competitions, Workshops & Early Programs</h2>
+                <p class="text-sm text-muted mt-1 max-w-2xl">
+                  Browse a starter set of competitions, workshops, and programs that may fit <strong class="text-ink">${activePath.title}</strong>. Check each linked source for current eligibility, fees, and dates.
+                </p>
+              </div>
+
+              <!-- Filter Pills -->
+              <div class="flex flex-wrap items-center gap-1.5 bg-warmbg p-1.5 rounded-2xl border border-warmborder self-start">
+                <button onclick="setOpportunityFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-smooth ${filter === 'all' ? 'bg-ink text-white' : 'text-muted hover:text-ink'}">
+                  All (${STARTER_OPPORTUNITIES.length})
+                </button>
+                <button onclick="setOpportunityFilter('matched')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-smooth ${filter === 'matched' ? 'bg-teal-600 text-white' : 'text-muted hover:text-ink'}">
+                  Best for My Path
+                </button>
+                <button onclick="setOpportunityFilter('free')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-smooth ${filter === 'free' ? 'bg-amber-600 text-white' : 'text-muted hover:text-ink'}">
+                  Zero-Cost Only
+                </button>
+                <button onclick="setOpportunityFilter('saved')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-smooth ${filter === 'saved' ? 'bg-indigo-600 text-white' : 'text-muted hover:text-ink'}">
+                  Shortlisted (${state.savedOpportunities.length})
+                </button>
+              </div>
+            </div>
+
+            <!-- Source and date reminder -->
+            <div class="mt-5 p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200/80 flex items-start gap-2.5 text-xs text-teal-950">
+              <span class="font-bold text-teal-700 shrink-0">Before you apply:</span>
+              <span>
+                Listings are starting points, not a live deadline feed. Dates, fees, and eligibility can change; use the linked official page before taking action.
+              </span>
+            </div>
+          </div>
+
+          <!-- Opportunity Cards Grid -->
+          ${list.length === 0
+            ? `<div class="bg-white rounded-3xl border border-warmborder p-10 text-center">
+                <p class="font-display text-lg font-bold text-ink">No opportunities in this filter yet.</p>
+                <button onclick="setOpportunityFilter('all')" class="mt-3 px-4 py-2 rounded-xl bg-ink text-white text-xs font-bold">Show all suggestions</button>
+              </div>`
+            : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                ${list.map(opp => {
+                  const isSaved = state.savedOpportunities.includes(opp.id);
+                  return `
+                    <article class="bg-white rounded-3xl border ${opp.matchesActivePath ? 'border-teal-300 shadow-soft' : 'border-warmborder shadow-soft'} p-6 flex flex-col justify-between">
+                      <div>
+                        <!-- Top badges: opportunity type + source status -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-900">
+                              ${opp.type}
+                            </span>
+                            ${opp.matchesActivePath
+                              ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">Matches ${activePath.title.split('&')[0].trim()}</span>`
+                              : ''
+                            }
+                          </div>
+                          <span class="text-[11px] font-semibold text-teal-700 bg-teal-50/80 px-2.5 py-1 rounded-lg border border-teal-200/70">
+                            ${opp.sourceBadge}
+                          </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-ink leading-snug">${opp.title}</h3>
+                        <p class="text-xs font-semibold text-muted mt-1">Organizer: ${opp.organizer}</p>
+
+                        <!-- Structured Eligibility & Timeline Details -->
+                        <div class="mt-4 space-y-2 text-xs">
+                          <div class="p-3 rounded-xl bg-warmbg border border-warmborder/80">
+                            <p class="font-bold text-ink">Eligibility & Fee</p>
+                            <p class="text-muted mt-0.5">${opp.eligibility} • <strong class="text-teal-800">${opp.cost}</strong></p>
+                          </div>
+                          <div class="p-3 rounded-xl bg-warmbg border border-warmborder/80">
+                            <p class="font-bold text-ink">Cycle notes & source</p>
+                            <p class="text-muted mt-0.5">${opp.timelineGuidance}</p>
+                            <a href="${opp.portalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigo-700 font-semibold hover:underline mt-1">
+                              <span>Official Portal: ${opp.portalUrl.replace('https://', '')}</span>
+                              <span>↗</span>
+                            </a>
+                          </div>
+                        </div>
+
+                        <!-- Why It Matches Your Goals -->
+                        <div class="mt-4 p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/70">
+                          <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-900 mb-0.5">Why It Matches Your Goals</p>
+                          <p class="text-xs text-indigo-950 leading-relaxed">${opp.whyMatchTemplate}</p>
+                        </div>
+                      </div>
+
+                      <!-- Actions: Shortlist & Add Prep Task to Weekly Plan -->
+                      <div class="mt-5 pt-4 border-t border-warmborder flex flex-wrap items-center justify-between gap-2">
+                        <button onclick="toggleSaveOpportunity('${opp.id}')"
+                          class="px-3.5 py-2 rounded-xl border text-xs font-bold transition-smooth ${
+                            isSaved
+                              ? 'bg-teal-50 border-teal-300 text-teal-800'
+                              : 'bg-white border-warmborder text-ink hover:bg-stone-50'
+                          }">
+                          ${isSaved ? '✓ Shortlisted' : '☆ Shortlist'}
+                        </button>
+
+                        <button onclick="addOpportunityPrepToWeekly('${opp.id}')"
+                          class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-smooth">
+                          + Add Prep Task to Weekly Plan
+                        </button>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        </div>
+      `;
+    }
+
+    function setOpportunityFilter(filter) {
+      state.opportunityFilter = filter;
+      saveState();
+      renderApp();
+    }
+
+    function toggleSaveOpportunity(oppId) {
+      if (state.savedOpportunities.includes(oppId)) {
+        state.savedOpportunities = state.savedOpportunities.filter(id => id !== oppId);
+        showToast('Removed from shortlist.', 'amber');
+      } else {
+        state.savedOpportunities.push(oppId);
+        showToast('Opportunity shortlisted!', 'teal');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function addOpportunityPrepToWeekly(oppId) {
+      const opp = STARTER_OPPORTUNITIES.find(o => o.id === oppId);
+      if (!opp) return;
+      if (!state.savedOpportunities.includes(oppId)) {
+        state.savedOpportunities.push(oppId);
+      }
+      state.weeklyTasks.push({
+        id: 'wt_opp_' + Date.now(),
+        category: 'Opportunity Prep',
+        linkedOpportunityId: opp.id,
+        title: `Prepare entry outline for ${opp.title.split('(')[0].trim()}`,
+        detail: `Verify current cycle dates at ${opp.portalUrl.replace('https://', '')} and list 3 bullet points from your starter project.`,
+        estTime: '25 mins',
+        status: 'pending',
+        altTask: {
+          title: `Bookmark & share ${opp.title.split('(')[0].trim()} with your school Science/Club teacher`,
+          detail: 'Ask if your school nominates teams for this annual cycle.',
+          estTime: '10 mins'
+        }
+      });
+      state.agentReasoning = `Added a concrete preparation step for ${opp.title.split('(')[0].trim()} to Week ${state.weekNumber} so you don’t miss its annual submission window.`;
+      saveState();
+      switchView('weekly');
+      showToast('Added opportunity prep task to your Weekly AI Plan!', 'indigo');
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 5: THE PERSONAL AI AGENT — ADAPTIVE WEEKLY ACTION PLAN
+    // -------------------------------------------------------------------------
+    function renderWeeklyAgentView() {
+      const pathId = state.selectedPathId || state.recommendedPathIds[0] || 'env_climate';
+      const activePath = CAREER_PATHS.find(p => p.id === pathId);
+      const progress = getRoadmapProgress(pathId);
+
+      if (state.weeklyTasks.length === 0) {
+        generateAdaptiveWeeklyPlan('initial');
+      }
+
+      const doneCount = state.weeklyTasks.filter(t => t.status === 'done').length;
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Agent Header & Live Reasoning Box -->
+          <div class="bg-white rounded-3xl border border-indigo-200 p-6 sm:p-8 shadow-soft agent-pulse">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      Step 5 • Personal AI Agent
+                    </span>
+                    <span class="text-xs font-semibold text-muted">Active Direction: ${activePath.title}</span>
+                  </div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">
+                    Week ${state.weekNumber} Action Plan
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Simulate Next Week Adaptation Button -->
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="simulateNextWeekAdaptation()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition-smooth inline-flex items-center gap-1.5">
+                  <span>↻ Simulate Week ${state.weekNumber + 1} Adaptation</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Transparent AI Agent Reasoning Panel -->
+            <div class="mt-5 p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/80">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-900">Why These Steps Were Chosen Right Now</span>
+                <span class="text-xs font-semibold text-indigo-700">${doneCount}/${state.weeklyTasks.length} Done This Week</span>
+              </div>
+              <p class="text-xs sm:text-sm text-indigo-950 leading-relaxed">
+                ${state.agentReasoning}
+              </p>
+            </div>
+          </div>
+
+          <!-- Weekly Action Items (Accept / Edit / Skip-Swap) -->
+          <div class="space-y-4">
+            ${state.weeklyTasks.map((task, idx) => `
+              <div class="bg-white rounded-3xl border-2 transition-smooth p-5 sm:p-6 ${
+                task.status === 'done'
+                  ? 'border-teal-300 bg-teal-50/30'
+                  : 'border-warmborder shadow-soft'
+              }">
+                <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        task.status === 'done' ? 'bg-teal-100 text-teal-800' : 'bg-indigo-100 text-indigo-800'
+                      }">
+                        ${task.category}
+                      </span>
+                      <span class="text-xs font-semibold text-muted">⏱ ~${task.estTime}</span>
+                      ${task.swapped ? '<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Swapped to lighter step</span>' : ''}
+                    </div>
+
+                    ${task.isEditing
+                      ? `<div class="mt-2 space-y-2.5">
+                          <input type="text" id="editTaskTitle_${task.id}" value="${task.title.replace(/"/g, '&quot;')}" class="w-full rounded-xl border border-indigo-300 px-3 py-2 text-sm font-bold text-ink focus:outline-none" />
+                          <textarea id="editTaskDetail_${task.id}" rows="2" class="w-full rounded-xl border border-indigo-300 px-3 py-2 text-xs text-ink focus:outline-none">${task.detail}</textarea>
+                          <div class="flex items-center gap-2">
+                            <button onclick="saveWeeklyTaskEdit('${task.id}')" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Save Changes</button>
+                            <button onclick="cancelWeeklyTaskEdit('${task.id}')" class="px-3.5 py-1.5 rounded-lg border border-warmborder text-xs font-semibold">Cancel</button>
+                          </div>
+                        </div>`
+                      : `<div>
+                          <h3 class="text-base sm:text-lg font-bold text-ink ${task.status === 'done' ? 'line-through opacity-70' : ''}">
+                            ${task.title}
+                          </h3>
+                          <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">${task.detail}</p>
+                        </div>`
+                    }
+                  </div>
+
+                  <!-- Student Control Buttons: Accept/Done, Edit, Skip/Swap -->
+                  ${!task.isEditing ? `
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                      ${task.status === 'done'
+                        ? `<button onclick="undoWeeklyTask('${task.id}')" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold hover:bg-teal-700 transition-smooth">
+                            ✓ Completed (Undo)
+                          </button>`
+                        : `<button onclick="completeWeeklyTask('${task.id}')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition-smooth">
+                            Accept & Mark Done ✓
+                          </button>
+                          <button onclick="startWeeklyTaskEdit('${task.id}')" class="px-3 py-2 rounded-xl border border-warmborder hover:bg-stone-50 text-xs font-semibold text-ink transition-smooth">
+                            Edit
+                          </button>
+                          <button onclick="swapWeeklyTask('${task.id}')" class="px-3 py-2 rounded-xl border border-warmborder hover:bg-amber-50 hover:border-amber-200 text-xs font-semibold text-muted hover:text-amber-900 transition-smooth" title="Replace with an easier alternative">
+                            Skip / Swap
+                          </button>`
+                      }
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Context Connection Footer -->
+          <div class="bg-white rounded-3xl border border-warmborder p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-muted">
+              <strong class="text-ink">Connected State:</strong> ${activePath.title} (${progress.percent}% roadmap complete) • ${state.savedOpportunities.length} shortlisted opportunity(s)
+            </div>
+            <button onclick="switchView('roadmap')" class="text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-800">
+              View Full Roadmap & Starter Project →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function completeWeeklyTask(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = 'done';
+
+      // If this task was linked to a roadmap milestone, mark that milestone completed too!
+      if (task.linkedMilestoneId && state.selectedPathId) {
+        const rm = ensureRoadmapForPath(state.selectedPathId);
+        rm.stages.forEach(st => {
+          const m = st.milestones.find(item => item.id === task.linkedMilestoneId);
+          if (m) m.completed = true;
+        });
+      }
+
+      const doneCount = state.weeklyTasks.filter(t => t.status === 'done').length;
+      if (doneCount === state.weeklyTasks.length) {
+        state.agentReasoning = `Amazing! You completed all ${doneCount} actions for Week ${state.weekNumber}. Click "Simulate Week ${state.weekNumber + 1} Adaptation" whenever you're ready for your next set of steps.`;
+        showToast(`All Week ${state.weekNumber} tasks done! Ready to adapt Week ${state.weekNumber + 1}.`, 'teal');
+      } else {
+        state.agentReasoning = `Great progress! Completing "${task.title}" updates your roadmap momentum. ${state.weeklyTasks.length - doneCount} step(s) left this week.`;
+        showToast('Weekly action marked done & synced with your roadmap!', 'teal');
+      }
+
+      saveState();
+      renderApp();
+    }
+
+    function undoWeeklyTask(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.status = 'pending';
+      saveState();
+      renderApp();
+    }
+
+    function startWeeklyTaskEdit(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.isEditing = true;
+      renderApp();
+    }
+
+    function cancelWeeklyTaskEdit(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.isEditing = false;
+      renderApp();
+    }
+
+    function saveWeeklyTaskEdit(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      const newTitle = document.getElementById('editTaskTitle_' + taskId).value.trim();
+      const newDetail = document.getElementById('editTaskDetail_' + taskId).value.trim();
+      if (newTitle) task.title = newTitle;
+      if (newDetail) task.detail = newDetail;
+      task.isEditing = false;
+      state.agentReasoning = `You customized your weekly task to "${task.title}". PathPilot keeps your edits in control.`;
+      saveState();
+      renderApp();
+      showToast('Weekly task updated!', 'indigo');
+    }
+
+    function swapWeeklyTask(taskId) {
+      const task = state.weeklyTasks.find(t => t.id === taskId);
+      if (!task) return;
+      if (task.altTask) {
+        const oldTitle = task.title;
+        task.title = task.altTask.title;
+        task.detail = task.altTask.detail;
+        task.estTime = task.altTask.estTime;
+        task.swapped = true;
+        task.altTask = null;
+        state.agentReasoning = `No problem skipping "${oldTitle}". I swapped it for a lighter 15–20 minute step so you keep stress-free momentum.`;
+        showToast('Swapped for a lighter alternative step!', 'amber');
+      } else {
+        state.weeklyTasks = state.weeklyTasks.filter(t => t.id !== taskId);
+        state.agentReasoning = `Skipped that suggestion to keep your week focused and realistic.`;
+        showToast('Suggestion skipped.', 'amber');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function simulateNextWeekAdaptation() {
+      state.weekNumber += 1;
+      generateAdaptiveWeeklyPlan('next_week');
+      saveState();
+      renderApp();
+      showToast(`Adapted plan for Week ${state.weekNumber} based on your latest progress!`, 'indigo');
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!state.selectedPathId) {
+        state.selectedPathId = state.recommendedPathIds[0];
+      }
+      ensureRoadmapForPath(state.selectedPathId);
+      if (!state.weeklyTasks || state.weeklyTasks.length === 0) {
+        generateAdaptiveWeeklyPlan('initial');
+      }
+      renderApp();
+    });
+  </script>
+</body>
+</html>
